@@ -1,0 +1,166 @@
+{
+ "schema": "vistream.web-scene",
+ "schema_version": 2,
+ "title": "Observatory Quarter 01",
+ "dataset": "Oxford Spires",
+ "note": "Final map after loop closure.",
+ "loop_closure": true,
+ "units": "m",
+ "up": "+z",
+ "frame": "gravity-aligned world frame G of the run, shifted by origin",
+ "camera_convention": "camera-to-world; camera +X right, +Y down, +Z forward; quaternion [x, y, z, w]",
+ "duration_s": 285.846,
+ "intrinsics": {
+  "fx": 283.28424072265625,
+  "fy": 285.9778137207031,
+  "cx": 259.0,
+  "cy": 196.0,
+  "width": 518,
+  "height": 392
+ },
+ "points": 4998192,
+ "frames": 1420,
+ "origin": [
+  34.0,
+  -32.0,
+  6.0
+ ],
+ "bounds": {
+  "min": [
+   -54.518,
+   -45.945,
+   -8.465
+  ],
+  "max": [
+   48.783,
+   45.781,
+   10.766
+  ],
+  "p0.5": [
+   -46.212,
+   -39.837,
+   -8.24
+  ],
+  "p99.5": [
+   46.775,
+   39.478,
+   7.615
+  ]
+ },
+ "selection": {
+  "method": "voxel",
+  "voxel_m": 0.09978,
+  "min_support": 2,
+  "position": "centroid",
+  "color": "median",
+  "order": "first observing frame",
+  "overexposed_min_channel": 220
+ },
+ "quantisation": {
+  "position": "uint16",
+  "step_m": [
+   0.002,
+   0.001,
+   0.0
+  ],
+  "max_error_m": 0.00079,
+  "max_error_odometry_m": 0.00079
+ },
+ "data": {
+  "file": "scene.bin.gz",
+  "compression": "gzip",
+  "bytes": 45034848,
+  "encoded_bytes": 40050123,
+  "sha256": "190a55dc5ce89b8058d4247e9d5290f3f92b12663d38f96c1b1783421ced80fb",
+  "arrays": {
+   "position": {
+    "dtype": "<u2",
+    "shape": [
+     4998192,
+     3
+    ],
+    "offset": 0,
+    "bytes": 29989152
+   },
+   "color": {
+    "dtype": "|u1",
+    "shape": [
+     4998192,
+     3
+    ],
+    "offset": 29989152,
+    "bytes": 14994576
+   },
+   "frame_end": {
+    "dtype": "<u4",
+    "shape": [
+     1420
+    ],
+    "offset": 44983728,
+    "bytes": 5680
+   },
+   "frame_time": {
+    "dtype": "<f4",
+    "shape": [
+     1420
+    ],
+    "offset": 44989408,
+    "bytes": 5680
+   },
+   "camera_position": {
+    "dtype": "<f4",
+    "shape": [
+     1420,
+     3
+    ],
+    "offset": 44995088,
+    "bytes": 17040
+   },
+   "camera_quaternion": {
+    "dtype": "<f4",
+    "shape": [
+     1420,
+     4
+    ],
+    "offset": 45012128,
+    "bytes": 22720
+   }
+  }
+ },
+ "odometry_data": {
+  "file": "odometry.bin.gz",
+  "compression": "gzip",
+  "bytes": 30028912,
+  "encoded_bytes": 28060081,
+  "sha256": "d1b32e1b6d79d0b51179e17031a8d7bdb0fd88df8addcfab74be2497d290f1c7",
+  "arrays": {
+   "position": {
+    "dtype": "<u2",
+    "shape": [
+     4998192,
+     3
+    ],
+    "offset": 0,
+    "bytes": 29989152
+   },
+   "camera_position": {
+    "dtype": "<f4",
+    "shape": [
+     1420,
+     3
+    ],
+    "offset": 29989152,
+    "bytes": 17040
+   },
+   "camera_quaternion": {
+    "dtype": "<f4",
+    "shape": [
+     1420,
+     4
+    ],
+    "offset": 30006192,
+    "bytes": 22720
+   }
+  }
+ }
+}

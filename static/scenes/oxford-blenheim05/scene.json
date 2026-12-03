@@ -1,0 +1,166 @@
+{
+ "schema": "vistream.web-scene",
+ "schema_version": 2,
+ "title": "Blenheim Palace 05",
+ "dataset": "Oxford Spires",
+ "note": "Final map after loop closure.",
+ "loop_closure": true,
+ "units": "m",
+ "up": "+z",
+ "frame": "gravity-aligned world frame G of the run, shifted by origin",
+ "camera_convention": "camera-to-world; camera +X right, +Y down, +Z forward; quaternion [x, y, z, w]",
+ "duration_s": 334.795,
+ "intrinsics": {
+  "fx": 283.28424072265625,
+  "fy": 285.9778137207031,
+  "cx": 259.0,
+  "cy": 196.0,
+  "width": 518,
+  "height": 392
+ },
+ "points": 4908748,
+ "frames": 1670,
+ "origin": [
+  -2.0,
+  -75.0,
+  6.0
+ ],
+ "bounds": {
+  "min": [
+   -55.994,
+   -86.198,
+   -8.131
+  ],
+  "max": [
+   56.093,
+   83.84,
+   11.541
+  ],
+  "p0.5": [
+   -54.178,
+   -80.551,
+   -7.838
+  ],
+  "p99.5": [
+   54.949,
+   80.672,
+   7.56
+  ]
+ },
+ "selection": {
+  "method": "voxel",
+  "voxel_m": 0.09238,
+  "min_support": 2,
+  "position": "centroid",
+  "color": "median",
+  "order": "first observing frame",
+  "overexposed_min_channel": 220
+ },
+ "quantisation": {
+  "position": "uint16",
+  "step_m": [
+   0.002,
+   0.003,
+   0.0
+  ],
+  "max_error_m": 0.0013,
+  "max_error_odometry_m": 0.0013
+ },
+ "data": {
+  "file": "scene.bin.gz",
+  "compression": "gzip",
+  "bytes": 44238852,
+  "encoded_bytes": 37536658,
+  "sha256": "916853b9d6fa804c71a1c85cb47082ce21bf3dca2add9d8d9e392376bc359dc8",
+  "arrays": {
+   "position": {
+    "dtype": "<u2",
+    "shape": [
+     4908748,
+     3
+    ],
+    "offset": 0,
+    "bytes": 29452488
+   },
+   "color": {
+    "dtype": "|u1",
+    "shape": [
+     4908748,
+     3
+    ],
+    "offset": 29452488,
+    "bytes": 14726244
+   },
+   "frame_end": {
+    "dtype": "<u4",
+    "shape": [
+     1670
+    ],
+    "offset": 44178732,
+    "bytes": 6680
+   },
+   "frame_time": {
+    "dtype": "<f4",
+    "shape": [
+     1670
+    ],
+    "offset": 44185412,
+    "bytes": 6680
+   },
+   "camera_position": {
+    "dtype": "<f4",
+    "shape": [
+     1670,
+     3
+    ],
+    "offset": 44192092,
+    "bytes": 20040
+   },
+   "camera_quaternion": {
+    "dtype": "<f4",
+    "shape": [
+     1670,
+     4
+    ],
+    "offset": 44212132,
+    "bytes": 26720
+   }
+  }
+ },
+ "odometry_data": {
+  "file": "odometry.bin.gz",
+  "compression": "gzip",
+  "bytes": 29499248,
+  "encoded_bytes": 26261853,
+  "sha256": "34e8d4de6902e9d132d0a7ba34ce8fb07472aed3c628b449f988be4a9ff8eefa",
+  "arrays": {
+   "position": {
+    "dtype": "<u2",
+    "shape": [
+     4908748,
+     3
+    ],
+    "offset": 0,
+    "bytes": 29452488
+   },
+   "camera_position": {
+    "dtype": "<f4",
+    "shape": [
+     1670,
+     3
+    ],
+    "offset": 29452488,
+    "bytes": 20040
+   },
+   "camera_quaternion": {
+    "dtype": "<f4",
+    "shape": [
+     1670,
+     4
+    ],
+    "offset": 29472528,
+    "bytes": 26720
+   }
+  }
+ }
+}

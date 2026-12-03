@@ -1,0 +1,167 @@
+{
+ "schema": "vistream.web-scene",
+ "schema_version": 2,
+ "title": "KITTI-360 drive 0006",
+ "dataset": "KITTI-360",
+ "note": "Final map after loop closure with place recognition.",
+ "loop_closure": true,
+ "units": "m",
+ "up": "+z",
+ "frame": "gravity-aligned world frame G of the run, shifted by origin",
+ "camera_convention": "camera-to-world; camera +X right, +Y down, +Z forward; quaternion [x, y, z, w]",
+ "duration_s": 1001.275,
+ "intrinsics": {
+  "fx": 411.6686096191406,
+  "fy": 411.4765625,
+  "cx": 259.1462097167969,
+  "cy": 177.80711364746094,
+  "width": 518,
+  "height": 280
+ },
+ "points": 5138957,
+ "frames": 3472,
+ "origin": [
+  72.0,
+  196.0,
+  27.0
+ ],
+ "bounds": {
+  "min": [
+   -454.546,
+   -610.855,
+   -41.515
+  ],
+  "max": [
+   446.885,
+   576.723,
+   43.775
+  ],
+  "p0.5": [
+   -423.339,
+   -556.201,
+   -36.145
+  ],
+  "p99.5": [
+   424.054,
+   556.76,
+   37.117
+  ]
+ },
+ "selection": {
+  "method": "voxel",
+  "voxel_m": 0.35,
+  "min_support": 2,
+  "position": "centroid",
+  "color": "median",
+  "order": "first observing frame",
+  "overexposed_min_channel": 220,
+  "camera_distance_cap_m": 30.0
+ },
+ "quantisation": {
+  "position": "uint16",
+  "step_m": [
+   0.014,
+   0.018,
+   0.001
+  ],
+  "max_error_m": 0.00906,
+  "max_error_odometry_m": 0.00906
+ },
+ "data": {
+  "file": "scene.bin.gz",
+  "compression": "gzip",
+  "bytes": 46375608,
+  "encoded_bytes": 39422567,
+  "sha256": "8e9f9225101df693c3f2908ac8f3485863e73188aa4a6b7a0720f35c255bed6b",
+  "arrays": {
+   "position": {
+    "dtype": "<u2",
+    "shape": [
+     5138957,
+     3
+    ],
+    "offset": 0,
+    "bytes": 30833742
+   },
+   "color": {
+    "dtype": "|u1",
+    "shape": [
+     5138957,
+     3
+    ],
+    "offset": 30833744,
+    "bytes": 15416871
+   },
+   "frame_end": {
+    "dtype": "<u4",
+    "shape": [
+     3472
+    ],
+    "offset": 46250616,
+    "bytes": 13888
+   },
+   "frame_time": {
+    "dtype": "<f4",
+    "shape": [
+     3472
+    ],
+    "offset": 46264504,
+    "bytes": 13888
+   },
+   "camera_position": {
+    "dtype": "<f4",
+    "shape": [
+     3472,
+     3
+    ],
+    "offset": 46278392,
+    "bytes": 41664
+   },
+   "camera_quaternion": {
+    "dtype": "<f4",
+    "shape": [
+     3472,
+     4
+    ],
+    "offset": 46320056,
+    "bytes": 55552
+   }
+  }
+ },
+ "odometry_data": {
+  "file": "odometry.bin.gz",
+  "compression": "gzip",
+  "bytes": 30930960,
+  "encoded_bytes": 26635433,
+  "sha256": "413324acbaa44f9e013d5cb34d1f7cfa102fcfd06409fe36957fd222d388edd1",
+  "arrays": {
+   "position": {
+    "dtype": "<u2",
+    "shape": [
+     5138957,
+     3
+    ],
+    "offset": 0,
+    "bytes": 30833742
+   },
+   "camera_position": {
+    "dtype": "<f4",
+    "shape": [
+     3472,
+     3
+    ],
+    "offset": 30833744,
+    "bytes": 41664
+   },
+   "camera_quaternion": {
+    "dtype": "<f4",
+    "shape": [
+     3472,
+     4
+    ],
+    "offset": 30875408,
+    "bytes": 55552
+   }
+  }
+ }
+}
