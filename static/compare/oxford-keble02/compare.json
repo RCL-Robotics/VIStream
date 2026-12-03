@@ -1,0 +1,193 @@
+{
+ "schema": "vistream.web-compare",
+ "schema_version": 1,
+ "scene": "oxford-keble02",
+ "units": "m",
+ "up": "+z",
+ "frame": "the page scene's shifted frame; baselines Sim(3)-aligned to VIStream's camera trajectory",
+ "voxel_m": 0.1606,
+ "bounds": {
+  "min": [
+   -50.517,
+   -49.688,
+   -10.568
+  ],
+  "max": [
+   57.258,
+   52.437,
+   19.471
+  ]
+ },
+ "p0.5": [
+  -36.83,
+  -44.059,
+  -9.686
+ ],
+ "p99.5": [
+  36.145,
+  43.441,
+  9.446
+ ],
+ "methods": [
+  {
+   "id": "vistream",
+   "label": "VIStream (ours)",
+   "points": 999521,
+   "thinned": 1,
+   "file": "vistream.bin.gz",
+   "sha256": "bd105f4c67093fadce8d27ad48eadec0ac5175d41dfe3bcc24cb4729dc7cd1c9",
+   "bytes": 9012660,
+   "encoded_bytes": 7388897,
+   "arrays": {
+    "position": {
+     "dtype": "<u2",
+     "shape": [
+      999521,
+      3
+     ],
+     "offset": 0,
+     "bytes": 5997126
+    },
+    "color": {
+     "dtype": "|u1",
+     "shape": [
+      999521,
+      3
+     ],
+     "offset": 5997128,
+     "bytes": 2998563
+    },
+    "trajectory": {
+     "dtype": "<f4",
+     "shape": [
+      1414,
+      3
+     ],
+     "offset": 8995692,
+     "bytes": 16968
+    }
+   },
+   "sim3_scale": null
+  },
+  {
+   "id": "horizonstream",
+   "label": "HorizonStream",
+   "points": 1334728,
+   "thinned": 1,
+   "file": "horizonstream.bin.gz",
+   "sha256": "8c8551c308d30a8ddc88cd6ade13398d38e90a016f0acbe9ba0eb2497e6f77d4",
+   "bytes": 12030468,
+   "encoded_bytes": 10241212,
+   "arrays": {
+    "position": {
+     "dtype": "<u2",
+     "shape": [
+      1334728,
+      3
+     ],
+     "offset": 0,
+     "bytes": 8008368
+    },
+    "color": {
+     "dtype": "|u1",
+     "shape": [
+      1334728,
+      3
+     ],
+     "offset": 8008368,
+     "bytes": 4004184
+    },
+    "trajectory": {
+     "dtype": "<f4",
+     "shape": [
+      1493,
+      3
+     ],
+     "offset": 12012552,
+     "bytes": 17916
+    }
+   },
+   "sim3_scale": 1.0855
+  },
+  {
+   "id": "lingbot",
+   "label": "LingBot-Map",
+   "points": 916545,
+   "thinned": 1,
+   "file": "lingbot.bin.gz",
+   "sha256": "770491463e7494a9ba9629b8986765555db0b5a6f359af52932be47d054812a0",
+   "bytes": 8254884,
+   "encoded_bytes": 6832432,
+   "arrays": {
+    "position": {
+     "dtype": "<u2",
+     "shape": [
+      916545,
+      3
+     ],
+     "offset": 0,
+     "bytes": 5499270
+    },
+    "color": {
+     "dtype": "|u1",
+     "shape": [
+      916545,
+      3
+     ],
+     "offset": 5499272,
+     "bytes": 2749635
+    },
+    "trajectory": {
+     "dtype": "<f4",
+     "shape": [
+      498,
+      3
+     ],
+     "offset": 8248908,
+     "bytes": 5976
+    }
+   },
+   "sim3_scale": 15.1422
+  },
+  {
+   "id": "scarf",
+   "label": "ScaRF-SLAM",
+   "points": 291437,
+   "thinned": 1,
+   "file": "scarf.bin.gz",
+   "sha256": "382a6cb906a15e447ef9ecebf9a5c90b7f4c10616f153e7465dfe7ba2b7a8051",
+   "bytes": 2630928,
+   "encoded_bytes": 2154745,
+   "arrays": {
+    "position": {
+     "dtype": "<u2",
+     "shape": [
+      291437,
+      3
+     ],
+     "offset": 0,
+     "bytes": 1748622
+    },
+    "color": {
+     "dtype": "|u1",
+     "shape": [
+      291437,
+      3
+     ],
+     "offset": 1748624,
+     "bytes": 874311
+    },
+    "trajectory": {
+     "dtype": "<f4",
+     "shape": [
+      666,
+      3
+     ],
+     "offset": 2622936,
+     "bytes": 7992
+    }
+   },
+   "sim3_scale": null
+  }
+ ]
+}
