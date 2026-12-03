@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VIStream: Visual-Inertial Fusion with Streaming 3D Model for Robust Tracking and Dense Reconstruction</title>
+  <meta name="description" content="VIStream fuses a streaming 3D model with visual-inertial estimation for robust tracking and real-time, metric-scale dense reconstruction.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=20261125h">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+  <a class="topnav-brand" href="#top">VIStream</a>
+  <div class="topnav-links">
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#qualitative">Qualitative</a>
+    <a href="#bibtex">BibTeX</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <p class="eyebrow">Visual-inertial fusion &middot; Streaming 3D reconstruction</p>
+    <h1 class="title"><span class="brand">VIStream</span></h1>
+    <p class="subtitle">Visual-Inertial Fusion with Streaming 3D Model for Robust Tracking and Dense Reconstruction</p>
+
+    <ul class="authors">
+      <li>Yuantai Zhang<sup>1</sup></li>
+      <li>Artem Voronov<sup>1</sup></li>
+      <li>Hongjia Zhai<sup>1</sup></li>
+      <li>Xingxing Zuo<sup>1,*</sup></li>
+    </ul>
+    <p class="affiliation"><sup>1</sup>Mohamed bin Zayed University of Artificial Intelligence</p>
+    <p class="author-note"><sup>*</sup>Corresponding author</p>
+
+    <div class="links">
+      <a class="pill is-disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        Paper
+      </a>
+      <a class="pill is-disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        Supplementary
+      </a>
+      <a class="pill" href="#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg>
+        Video
+      </a>
+      <a class="pill is-disabled" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        Code
+      </a>
+    </div>
+
+    <div class="stage hero-stage reveal" id="video">
+      <video class="stage-video" src="static/videos/vistream-supplementary.mp4?v=20261127a" poster="static/videos/vistream-supplementary-poster.webp?v=20261126a"
+             controls playsinline preload="none"></video>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="abstract" class="section">
+    <div class="container">
+      <p class="section-eyebrow">Abstract</p>
+      <p class="tldr reveal">
+        <strong>TL;DR</strong> VIStream fuses a streaming 3D model with visual-inertial estimation for robust tracking
+        and real-time, metric-scale dense reconstruction.
+      </p>
+      <p class="abstract reveal">
+        Streaming 3D models enable online dense reconstruction, but accumulated pose drift and inconsistent scale limit
+        their reliability in robotics. Visual-inertial estimation provides metric motion information, yet remains
+        vulnerable to degraded visual observations. We present VIStream, a tightly coupled system that combines these
+        complementary sources of information for robust pose estimation and real-time metric-scale dense reconstruction.
+        VIStream incorporates feature-free initialization to recover minimal initial states from predicted geometry and
+        inertial measurements over short observation windows. During streaming estimation, we introduce geometric factors
+        that tightly fuse model predictions with visual and inertial measurements within a unified graph optimization
+        framework. To accommodate drift and scale variation in model predictions, we propose a model adaptation scheme
+        comprising shared geometric alignment and per-frame depth-scale estimation. A hybrid keyframe architecture and
+        asynchronous CPU&ndash;GPU execution enable real-time estimation alongside streaming model inference. Extensive
+        experiments across indoor and outdoor environments, varied motion regimes, and visually degraded conditions
+        demonstrate accurate odometry, robust tracking, and detailed metric reconstruction. Compared with baselines,
+        VIStream reduces mean position ATE by 13% on Oxford Spires and mean relative translation error by 32% on
+        KITTI-360. It also improves mean reconstruction F1 at 10&nbsp;cm from 0.14 to 0.45 over its standalone streaming
+        backbone on Oxford Spires. On UMA-VI, VIStream achieves the highest success rate under visually degraded
+        scenarios.
+      </p>
+    </div>
+  </section>
+
+  <section id="method" class="section">
+    <div class="container">
+      <p class="section-eyebrow">Method</p>
+      <h2 class="section-title">System overview</h2>
+
+      <figure class="surface figure reveal">
+        <img src="static/images/system-overview.webp?v=20261127a" width="2400" height="831" alt="VIStream system overview: frontend modules, feature-free visual-inertial initialization, and visual-inertial fusion with streaming geometry, producing metric dense geometry and robust pose estimates." loading="lazy">
+      </figure>
+
+      <div class="cards">
+        <article class="card reveal">
+          <span class="card-num">01</span>
+          <h3>Feature-free initialization</h3>
+          <p>Recovers gravity, velocity and metric scale from predicted geometry and inertial measurements over a short
+            window, without relying on tracked features.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-num">02</span>
+          <h3>Geometry fusion via graph optimization</h3>
+          <p>Geometric factors tightly fuse predicted scene geometry and egomotion with visual and inertial measurements in
+            a unified factor graph.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-num">03</span>
+          <h3>Model adaptation</h3>
+          <p>Shared geometric alignment compensates for accumulated model drift; per-frame depth scales use tracked
+            landmarks as metric anchors.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-num">04</span>
+          <h3>Real-time streaming estimation</h3>
+          <p>A hybrid keyframe architecture with asynchronous CPU&ndash;GPU execution runs estimation and model inference
+            at different rates in real time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="section">
+    <div class="container">
+      <p class="section-eyebrow">Results</p>
+      <h2 class="section-title">Streaming reconstruction</h2>
+      <p class="section-lead">Pick a scene and replay its map growing online at metric scale. Drag to orbit, scroll to zoom, right-drag to pan.</p>
+
+      <div class="viewer reveal" id="viewer">
+        <div class="scene-cards" role="tablist" aria-label="Scenes">
+          <button class="scene-card is-active" role="tab" aria-selected="true" data-scene="oxford-keble02">
+            <img src="static/scenes/oxford-keble02/card.webp" alt="" loading="lazy">
+            <span class="scene-card-text"><span class="scene-card-name">Keble College</span><span class="scene-card-set">Oxford Spires</span></span>
+          </button>
+          <button class="scene-card" role="tab" aria-selected="false" data-scene="oxford-observatory01">
+            <img src="static/scenes/oxford-observatory01/card.webp" alt="" loading="lazy">
+            <span class="scene-card-text"><span class="scene-card-name">Observatory Quarter</span><span class="scene-card-set">Oxford Spires</span></span>
+          </button>
+          <button class="scene-card" role="tab" aria-selected="false" data-scene="oxford-blenheim05">
+            <img src="static/scenes/oxford-blenheim05/card.webp" alt="" loading="lazy">
+            <span class="scene-card-text"><span class="scene-card-name">Blenheim Palace</span><span class="scene-card-set">Oxford Spires</span></span>
+          </button>
+          <button class="scene-card" role="tab" aria-selected="false" data-scene="kitti360-0009" data-video="false" data-speed="32">
+            <img src="static/scenes/kitti360-0009/card.webp" alt="" loading="lazy">
+            <span class="scene-card-text"><span class="scene-card-name">Drive 0009</span><span class="scene-card-set">KITTI-360</span></span>
+          </button>
+          <button class="scene-card" role="tab" aria-selected="false" data-scene="kitti360-0006" data-speed="32">
+            <img src="static/scenes/kitti360-0006/card.webp" alt="" loading="lazy">
+            <span class="scene-card-text"><span class="scene-card-name">Drive 0006</span><span class="scene-card-set">KITTI-360</span></span>
+          </button>
+        </div>
+        <div class="viewer-stage">
+          <div class="viewer-canvas"></div>
+          <video class="viewer-video" muted loop playsinline preload="none"></video>
+          <div class="viewer-mode seg-group" role="tablist" aria-label="View">
+            <button class="seg is-active" data-mode="3d">3D model</button>
+            <button class="seg" data-mode="video">Video</button>
+          </div>
+          <div class="viewer-status" hidden>
+            <span class="viewer-status-text">Loading…</span>
+            <span class="viewer-status-track"><span class="viewer-status-bar"></span></span>
+          </div>
+          <div class="viewer-hud"></div>
+          <button class="viewer-reset" type="button" aria-label="Reset view" title="Reset view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+        <div class="viewer-bar">
+          <button class="viewer-play is-playing" type="button" aria-label="Pause">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3v16H7zM14 4h3v16h-3z"/></svg>
+          </button>
+          <input class="viewer-time" type="range" min="0" max="1000" value="0" aria-label="Time">
+          <span class="viewer-clock">00:00 / 00:00</span>
+          <select class="viewer-speed" aria-label="Playback speed">
+            <option value="4">4&times;</option>
+            <option value="8" selected>8&times;</option>
+            <option value="16">16&times;</option>
+            <option value="32">32&times;</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmarks" class="section">
+    <div class="container">
+      <p class="section-eyebrow">Benchmarks</p>
+      <h2 class="section-title">Odometry and reconstruction accuracy</h2>
+      <p class="section-lead">Mean errors from the paper's benchmarks against visual-inertial and learned reconstruction
+        systems. Hover a method for its per-sequence results.</p>
+
+      <div class="bench reveal" data-src="static/data/benchmarks.json?v=20261125g">
+        <div class="bench-controls">
+          <div class="bench-tabs seg-group light" role="tablist" aria-label="Benchmark"></div>
+          <div class="bench-metrics seg-group light" role="group" aria-label="Metric"></div>
+        </div>
+        <div class="bench-card">
+          <div class="bench-head">
+            <p class="bench-title"></p>
+            <div class="bench-legend" aria-hidden="true">
+              <span><i class="sw ours"></i>VIStream (ours)</span>
+              <span><i class="sw other"></i>Other methods</span>
+            </div>
+          </div>
+          <div class="bench-chart" role="list"></div>
+          <p class="bench-note"></p>
+        </div>
+        <div class="bench-tip" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qualitative" class="section">
+    <div class="container">
+      <p class="section-eyebrow">Qualitative results</p>
+      <h2 class="section-title">Odometry</h2>
+      <p class="section-lead">Top views of every method's estimate on the sequences of the paper's trajectory figure,
+        growing over time.</p>
+
+      <div class="traj reveal" data-version="?v=20261124b">
+        <div class="traj-legend" aria-hidden="true"></div>
+        <div class="traj-grid"></div>
+      </div>
+
+      <h2 class="section-title comparison-title">Reconstruction</h2>
+      <p class="section-lead">Final maps of every method on the same scene, seen through one shared camera. Each baseline
+        is Sim(3)-aligned to VIStream's trajectory and all four are shown at the same density.</p>
+
+      <div class="viewer reveal" id="compare">
+        <div class="scene-cards" role="tablist" aria-label="Comparison scenes">
+          <button class="scene-card is-active" role="tab" aria-selected="true" data-compare="oxford-keble02"><span class="scene-card-text"><span class="scene-card-name">Keble College</span><span class="scene-card-set">Oxford Spires</span></span></button>
+          <button class="scene-card" role="tab" aria-selected="false" data-compare="oxford-observatory01"><span class="scene-card-text"><span class="scene-card-name">Observatory Quarter</span><span class="scene-card-set">Oxford Spires</span></span></button>
+          <button class="scene-card" role="tab" aria-selected="false" data-compare="oxford-blenheim05"><span class="scene-card-text"><span class="scene-card-name">Blenheim Palace</span><span class="scene-card-set">Oxford Spires</span></span></button>
+          <button class="scene-card" role="tab" aria-selected="false" data-compare="kitti360-0009"><span class="scene-card-text"><span class="scene-card-name">Drive 0009</span><span class="scene-card-set">KITTI-360</span></span></button>
+          <button class="scene-card" role="tab" aria-selected="false" data-compare="kitti360-0006"><span class="scene-card-text"><span class="scene-card-name">Drive 0006</span><span class="scene-card-set">KITTI-360</span></span></button>
+        </div>
+        <div class="viewer-stage compare-stage">
+          <div class="viewer-canvas compare-canvas"></div>
+          <div class="compare-labels" aria-hidden="true">
+            <span class="compare-label"></span><span class="compare-label"></span>
+            <span class="compare-label"></span><span class="compare-label"></span>
+          </div>
+          <div class="viewer-status" hidden>
+            <span class="viewer-status-text">Loading…</span>
+            <span class="viewer-status-track"><span class="viewer-status-bar"></span></span>
+          </div>
+          <button class="viewer-reset" type="button" aria-label="Reset view" title="Reset view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+        <div class="viewer-options compare-options">
+          <label><input type="checkbox" class="compare-traj" checked> Trajectory</label>
+          <span class="viewer-note">Drag in any panel to orbit all four.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bibtex" class="section">
+    <div class="container reading">
+      <p class="section-eyebrow">Citation</p>
+      <div class="code-block">
+        <button class="copy" type="button" data-copy="#bibtex-code">Copy</button>
+        <pre><code id="bibtex-code">@article{zhang2026vistream,
+  title   = {{VIStream}: Visual-Inertial Fusion with Streaming {3D} Model for Robust Tracking and Dense Reconstruction},
+  author  = {Zhang, Yuantai and Voronov, Artem and Zhai, Hongjia and Zuo, Xingxing},
+  journal = {The International Journal of Robotics Research},
+  year    = {2026},
+  note    = {Under review}
+}
+
+@inproceedings{zhang2026featurefree,
+  title     = {Efficient Feature-Free Initialization for Monocular Visual-Inertial Systems Using a Feed-Forward {3D} Model},
+  author    = {Zhang, Yuantai and Yang, Jiaqi and Zeng, Huajian and Chen, Changhao and Li, Haoang and Li, Liang and Song, Dezhen and Zuo, Xingxing},
+  booktitle = {Proceedings of Robotics: Science and Systems},
+  year      = {2026},
+  address   = {Sydney, Australia},
+  doi       = {10.15607/RSS.2026.XXII.047}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2026 the VIStream authors &middot; Mohamed bin Zayed University of Artificial Intelligence</p>
+  </div>
+</footer>
+
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script src="static/js/main.js?v=20261125g" defer></script>
+<script type="module" src="static/js/viewer.js?v=20261126a"></script>
+<script type="module" src="static/js/compare.js?v=20261125g"></script>
+<script src="static/js/benchmarks.js?v=20261125g" defer></script>
+<script src="static/js/trajectories.js?v=20261125g" defer></script>
+</body>
+</html>

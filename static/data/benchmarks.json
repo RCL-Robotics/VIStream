@@ -1,0 +1,1906 @@
+{
+ "source": "VIStream manuscript tables, commit f27a271",
+ "odometry": [
+  {
+   "dataset": "Oxford Spires",
+   "row_label": "site",
+   "metrics": [
+    "Position ATE RMSE",
+    "Attitude ATE RMSE"
+   ],
+   "unit": [
+    "m",
+    "°"
+   ],
+   "methods": [
+    {
+     "name": "OpenVINS",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      1.6,
+      1.0
+     ],
+     "success": "12/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 2.7,
+       "b": 1.4,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 0.49,
+       "b": 0.5,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 1.22,
+       "b": 1.1,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 0.51,
+       "b": 0.9,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 2.8,
+       "b": 0.5,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "sqrtVINS",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      0.86,
+      1.1
+     ],
+     "success": "12/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 1.07,
+       "b": 1.4,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 1.04,
+       "b": 1.1,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 0.87,
+       "b": 0.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 0.45,
+       "b": 0.9,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 0.43,
+       "b": 0.6,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VINS-Mono",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      3.54,
+      1.0
+     ],
+     "success": "12/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 4.4,
+       "b": 1.2,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 1.6,
+       "b": 0.4,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 4.06,
+       "b": 0.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 1.34,
+       "b": 1.3,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 6.74,
+       "b": 0.6,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "ORB-SLAM3",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      2.39,
+      0.9
+     ],
+     "success": "12/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 1.02,
+       "b": 0.6,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 3.76,
+       "b": 2.1,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 1.98,
+       "b": 0.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 0.99,
+       "b": 0.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 9.2,
+       "b": 0.8,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VIStream",
+     "group": "vi",
+     "ours": true,
+     "mean": [
+      0.75,
+      0.6
+     ],
+     "success": "12/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 0.8,
+       "b": 0.7,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 0.44,
+       "b": 0.4,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 0.82,
+       "b": 0.7,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 0.44,
+       "b": 0.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 1.57,
+       "b": 0.4,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "MASt3R-SLAM (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      19.58,
+      14.6
+     ],
+     "success": "7/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 14.4,
+       "b": 11.8,
+       "succ": "3/4",
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 14.62,
+       "b": 14.7,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": null,
+       "b": null,
+       "succ": "0/3",
+       "failed": true
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 20.29,
+       "b": 8.5,
+       "succ": "1/2",
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 44.31,
+       "b": 28.7,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VGGT-SLAM 2.0 (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      4.3,
+      11.9
+     ],
+     "success": "11/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 5.78,
+       "b": 30.0,
+       "succ": "3/4",
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 3.24,
+       "b": 6.1,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 3.74,
+       "b": 4.4,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 1.99,
+       "b": 5.1,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 8.27,
+       "b": 5.0,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VGGT-Long (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      8.73,
+      18.3
+     ],
+     "success": "12/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 14.33,
+       "b": 39.2,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 2.44,
+       "b": 5.1,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 4.67,
+       "b": 6.2,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 7.37,
+       "b": 13.5,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 13.76,
+       "b": 7.0,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "LingBot-Map",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      4.55,
+      10.3
+     ],
+     "success": "12/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 3.5,
+       "b": 10.2,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 2.66,
+       "b": 4.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 5.15,
+       "b": 5.1,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 6.7,
+       "b": 25.7,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 6.48,
+       "b": 6.5,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "HorizonStream",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      9.68,
+      15.6
+     ],
+     "success": "12/12",
+     "rows": [
+      {
+       "label": "Keble (4)",
+       "a": 9.9,
+       "b": 17.3,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Observatory (2)",
+       "a": 6.01,
+       "b": 13.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Blenheim (3)",
+       "a": 13.42,
+       "b": 12.6,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Christ Church (2)",
+       "a": 9.89,
+       "b": 23.1,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Bodleian (1)",
+       "a": 4.44,
+       "b": 6.2,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dataset": "KITTI-360",
+   "row_label": "drive",
+   "metrics": [
+    "Relative translation error",
+    "Relative rotation error"
+   ],
+   "unit": [
+    "%",
+    "°/100 m"
+   ],
+   "methods": [
+    {
+     "name": "OpenVINS",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      1.54,
+      0.23
+     ],
+     "success": "5/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 1.37,
+       "b": 0.18,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0002",
+       "a": 56849.75,
+       "b": 1.8,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0003",
+       "a": 791.86,
+       "b": 0.77,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0004",
+       "a": 2.07,
+       "b": 0.27,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0005",
+       "a": 0.95,
+       "b": 0.24,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0006",
+       "a": 0.99,
+       "b": 0.18,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0009",
+       "a": 2.33,
+       "b": 0.27,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0010",
+       "a": 12474.26,
+       "b": 17.39,
+       "succ": null,
+       "failed": true
+      }
+     ]
+    },
+    {
+     "name": "sqrtVINS",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      1.82,
+      0.24
+     ],
+     "success": "8/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 1.58,
+       "b": 0.19,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0002",
+       "a": 1.48,
+       "b": 0.27,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0003",
+       "a": 1.91,
+       "b": 0.27,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0004",
+       "a": 1.77,
+       "b": 0.28,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0005",
+       "a": 1.13,
+       "b": 0.25,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0006",
+       "a": 1.12,
+       "b": 0.2,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0009",
+       "a": 1.31,
+       "b": 0.25,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0010",
+       "a": 4.24,
+       "b": 0.23,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VINS-Mono",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      null,
+      null
+     ],
+     "success": "0/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 259.18,
+       "b": 13.23,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0002",
+       "a": 141.25,
+       "b": 20.7,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0003",
+       "a": 98.73,
+       "b": 32.07,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0004",
+       "a": 117.49,
+       "b": 19.23,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0005",
+       "a": 99.07,
+       "b": 26.6,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0006",
+       "a": 141.25,
+       "b": 20.42,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0009",
+       "a": 184.42,
+       "b": 18.31,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0010",
+       "a": 101.39,
+       "b": 16.95,
+       "succ": null,
+       "failed": true
+      }
+     ]
+    },
+    {
+     "name": "ORB-SLAM3",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      1.96,
+      0.22
+     ],
+     "success": "8/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 1.03,
+       "b": 0.13,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0002",
+       "a": 0.93,
+       "b": 0.18,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0003",
+       "a": 4.28,
+       "b": 0.17,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0004",
+       "a": 4.28,
+       "b": 0.46,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0005",
+       "a": 1.56,
+       "b": 0.28,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0006",
+       "a": 1.0,
+       "b": 0.16,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0009",
+       "a": 1.3,
+       "b": 0.14,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0010",
+       "a": 1.31,
+       "b": 0.24,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VIStream",
+     "group": "vi",
+     "ours": true,
+     "mean": [
+      1.23,
+      0.2
+     ],
+     "success": "8/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 1.02,
+       "b": 0.16,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0002",
+       "a": 1.11,
+       "b": 0.2,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0003",
+       "a": 1.29,
+       "b": 0.17,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0004",
+       "a": 1.19,
+       "b": 0.2,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0005",
+       "a": 1.01,
+       "b": 0.24,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0006",
+       "a": 1.06,
+       "b": 0.18,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0009",
+       "a": 1.1,
+       "b": 0.19,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0010",
+       "a": 2.09,
+       "b": 0.23,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "MASt3R-SLAM (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      null,
+      null
+     ],
+     "success": "0/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 10.45,
+       "b": 2.1,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0002",
+       "a": 39.78,
+       "b": 2.77,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0003",
+       "a": 35.0,
+       "b": 3.53,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0004",
+       "a": 20.31,
+       "b": 2.05,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0005",
+       "a": 16.65,
+       "b": 1.43,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0006",
+       "a": null,
+       "b": null,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0009",
+       "a": 10.69,
+       "b": 7.74,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0010",
+       "a": 10.06,
+       "b": 4.19,
+       "succ": null,
+       "failed": true
+      }
+     ]
+    },
+    {
+     "name": "VGGT-SLAM 2.0 (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      null,
+      null
+     ],
+     "success": "0/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 20.11,
+       "b": 3.48,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0002",
+       "a": 35.78,
+       "b": 7.77,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0003",
+       "a": 24.66,
+       "b": 2.07,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0004",
+       "a": 25.15,
+       "b": 5.24,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0005",
+       "a": 53.19,
+       "b": 4.13,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0006",
+       "a": 53.64,
+       "b": 5.41,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0009",
+       "a": 22.62,
+       "b": 2.51,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0010",
+       "a": 40.31,
+       "b": 2.75,
+       "succ": null,
+       "failed": true
+      }
+     ]
+    },
+    {
+     "name": "VGGT-Long (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      null,
+      null
+     ],
+     "success": "0/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 48.51,
+       "b": 2.11,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0002",
+       "a": 44.02,
+       "b": 4.29,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0003",
+       "a": 16.63,
+       "b": 1.93,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0004",
+       "a": 60.54,
+       "b": 5.46,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0005",
+       "a": 53.3,
+       "b": 6.94,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0006",
+       "a": 47.53,
+       "b": 3.07,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0009",
+       "a": 53.67,
+       "b": 3.53,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0010",
+       "a": 57.62,
+       "b": 1.39,
+       "succ": null,
+       "failed": true
+      }
+     ]
+    },
+    {
+     "name": "LingBot-Map",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      7.99,
+      1.41
+     ],
+     "success": "1/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 22.54,
+       "b": 2.24,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0002",
+       "a": 28.34,
+       "b": 3.07,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0003",
+       "a": 7.99,
+       "b": 1.41,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "0004",
+       "a": 32.77,
+       "b": 2.62,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0005",
+       "a": 14.94,
+       "b": 2.56,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0006",
+       "a": 26.94,
+       "b": 2.85,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0009",
+       "a": 24.85,
+       "b": 2.85,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0010",
+       "a": 14.89,
+       "b": 1.82,
+       "succ": null,
+       "failed": true
+      }
+     ]
+    },
+    {
+     "name": "HorizonStream",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      null,
+      null
+     ],
+     "success": "0/8",
+     "rows": [
+      {
+       "label": "0000",
+       "a": 11.06,
+       "b": 2.73,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0002",
+       "a": 25.19,
+       "b": 6.59,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0003",
+       "a": 10.59,
+       "b": 2.92,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0004",
+       "a": 12.7,
+       "b": 4.4,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0005",
+       "a": 12.81,
+       "b": 4.94,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0006",
+       "a": 29.85,
+       "b": 5.25,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0009",
+       "a": 20.34,
+       "b": 3.85,
+       "succ": null,
+       "failed": true
+      },
+      {
+       "label": "0010",
+       "a": 12.67,
+       "b": 2.35,
+       "succ": null,
+       "failed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dataset": "UMA-VI",
+   "row_label": "scenario",
+   "metrics": [
+    "Endpoint translation drift",
+    "Endpoint rotation drift"
+   ],
+   "unit": [
+    "m",
+    "°"
+   ],
+   "methods": [
+    {
+     "name": "OpenVINS",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      1.06,
+      8.6
+     ],
+     "success": "24/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 2.12,
+       "b": 15.5,
+       "succ": "3/5",
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": 1.58,
+       "b": 7.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": 0.96,
+       "b": 11.6,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 1.37,
+       "b": 4.8,
+       "succ": "1/4",
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 0.64,
+       "b": 6.0,
+       "succ": "4/5",
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 0.29,
+       "b": 4.6,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "sqrtVINS",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      1.69,
+      11.7
+     ],
+     "success": "27/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 2.82,
+       "b": 16.3,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": 2.72,
+       "b": 10.2,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": 1.75,
+       "b": 19.7,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 1.26,
+       "b": 5.8,
+       "succ": "2/4",
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 0.66,
+       "b": 7.3,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 0.39,
+       "b": 4.5,
+       "succ": "4/5",
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VINS-Mono",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      2.38,
+      21.0
+     ],
+     "success": "18/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 8.18,
+       "b": 154.0,
+       "succ": "1/5",
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": 1.72,
+       "b": 10.5,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": 3.38,
+       "b": 4.0,
+       "succ": "5/6",
+       "failed": false
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 1.99,
+       "b": 9.3,
+       "succ": "2/4",
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 1.1,
+       "b": 31.6,
+       "succ": "1/5",
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 1.03,
+       "b": 25.5,
+       "succ": "4/5",
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "ORB-SLAM3",
+     "group": "vi",
+     "ours": false,
+     "mean": [
+      null,
+      null
+     ],
+     "success": "0/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": null,
+       "b": null,
+       "succ": "0/5",
+       "failed": true
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": null,
+       "b": null,
+       "succ": "0/5",
+       "failed": true
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": null,
+       "b": null,
+       "succ": "0/6",
+       "failed": true
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": null,
+       "b": null,
+       "succ": "0/4",
+       "failed": true
+      },
+      {
+       "label": "Low texture (5)",
+       "a": null,
+       "b": null,
+       "succ": "0/5",
+       "failed": true
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": null,
+       "b": null,
+       "succ": "0/5",
+       "failed": true
+      }
+     ]
+    },
+    {
+     "name": "VIStream",
+     "group": "vi",
+     "ours": true,
+     "mean": [
+      1.2,
+      3.6
+     ],
+     "success": "29/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 1.02,
+       "b": 3.7,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": 1.62,
+       "b": 2.6,
+       "succ": "4/5",
+       "failed": false
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": 1.76,
+       "b": 3.3,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 1.98,
+       "b": 3.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 0.5,
+       "b": 6.8,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 0.44,
+       "b": 1.6,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "MASt3R-SLAM (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      0.89,
+      14.8
+     ],
+     "success": "8/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 0.32,
+       "b": 32.0,
+       "succ": "3/5",
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": null,
+       "b": null,
+       "succ": "0/5",
+       "failed": true
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": null,
+       "b": null,
+       "succ": "0/6",
+       "failed": true
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 0.03,
+       "b": 3.1,
+       "succ": "1/4",
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 3.02,
+       "b": 5.9,
+       "succ": "2/5",
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 0.03,
+       "b": 3.8,
+       "succ": "2/5",
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VGGT-SLAM 2.0 (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      0.36,
+      25.4
+     ],
+     "success": "22/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 0.14,
+       "b": 32.8,
+       "succ": "4/5",
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": 0.07,
+       "b": 10.3,
+       "succ": "3/5",
+       "failed": false
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": 0.05,
+       "b": 11.0,
+       "succ": "4/6",
+       "failed": false
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 0.14,
+       "b": 11.2,
+       "succ": "3/4",
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 0.14,
+       "b": 28.0,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 1.94,
+       "b": 59.5,
+       "succ": "3/5",
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "VGGT-Long (+LC)",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      3.19,
+      55.9
+     ],
+     "success": "22/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 5.13,
+       "b": 41.5,
+       "succ": "4/5",
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": 6.13,
+       "b": 158.0,
+       "succ": "3/5",
+       "failed": false
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": 1.61,
+       "b": 12.9,
+       "succ": "3/6",
+       "failed": false
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 2.9,
+       "b": 93.4,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 0.7,
+       "b": 13.8,
+       "succ": "4/5",
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 3.02,
+       "b": 30.5,
+       "succ": "4/5",
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "LingBot-Map",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      0.15,
+      16.8
+     ],
+     "success": "30/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 0.11,
+       "b": 14.6,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": 0.11,
+       "b": 36.0,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": 0.44,
+       "b": 24.4,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 0.04,
+       "b": 4.4,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 0.11,
+       "b": 12.0,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 0.04,
+       "b": 5.5,
+       "succ": null,
+       "failed": false
+      }
+     ]
+    },
+    {
+     "name": "HorizonStream",
+     "group": "recon",
+     "ours": false,
+     "mean": [
+      4.37,
+      26.9
+     ],
+     "success": "21/30",
+     "rows": [
+      {
+       "label": "Indoor (5)",
+       "a": 4.22,
+       "b": 39.6,
+       "succ": "3/5",
+       "failed": false
+      },
+      {
+       "label": "Indoor–outdoor (5)",
+       "a": 5.38,
+       "b": 19.6,
+       "succ": "3/5",
+       "failed": false
+      },
+      {
+       "label": "Outdoor (6)",
+       "a": 4.98,
+       "b": 48.1,
+       "succ": "4/6",
+       "failed": false
+      },
+      {
+       "label": "Sun overexposure (4)",
+       "a": 7.55,
+       "b": 32.9,
+       "succ": "2/4",
+       "failed": false
+      },
+      {
+       "label": "Low texture (5)",
+       "a": 4.32,
+       "b": 17.0,
+       "succ": null,
+       "failed": false
+      },
+      {
+       "label": "Illumination change (5)",
+       "a": 1.58,
+       "b": 11.0,
+       "succ": "4/5",
+       "failed": false
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reconstruction": {
+  "dataset": "Oxford Spires",
+  "metrics": [
+   "Accuracy",
+   "Completeness",
+   "F1 @ 10 cm",
+   "F1 @ 20 cm",
+   "F1 @ 1 m"
+  ],
+  "units": [
+   "m",
+   "m",
+   "",
+   "",
+   ""
+  ],
+  "lower_is_better": [
+   true,
+   true,
+   false,
+   false,
+   false
+  ],
+  "methods": [
+   {
+    "name": "VIStream",
+    "group": "vi",
+    "ours": true,
+    "values": [
+     0.27,
+     0.77,
+     0.45,
+     0.63,
+     0.89
+    ],
+    "sessions": "12/12"
+   },
+   {
+    "name": "ScaRF-SLAM",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     0.43,
+     3.59,
+     0.16,
+     0.24,
+     0.5
+    ],
+    "sessions": "12/12"
+   },
+   {
+    "name": "MASt3R-SLAM (+LC)",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     1.35,
+     16.03,
+     0.08,
+     0.13,
+     0.3
+    ],
+    "sessions": "9/12"
+   },
+   {
+    "name": "VGGT-SLAM 2.0 (+LC)",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     1.2,
+     1.67,
+     0.16,
+     0.26,
+     0.59
+    ],
+    "sessions": "11/12"
+   },
+   {
+    "name": "VGGT-Long (+LC)",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     2.05,
+     2.4,
+     0.09,
+     0.17,
+     0.5
+    ],
+    "sessions": "12/12"
+   },
+   {
+    "name": "LingBot-Map",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     0.61,
+     2.96,
+     0.15,
+     0.23,
+     0.54
+    ],
+    "sessions": "12/12"
+   },
+   {
+    "name": "HorizonStream",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     1.14,
+     1.61,
+     0.14,
+     0.24,
+     0.62
+    ],
+    "sessions": "12/12"
+   },
+   {
+    "name": "CUT3R",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     3.24,
+     10.23,
+     0.05,
+     0.08,
+     0.24
+    ],
+    "sessions": "12/12"
+   },
+   {
+    "name": "TTT3R",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     2.93,
+     13.49,
+     0.03,
+     0.06,
+     0.16
+    ],
+    "sessions": "12/12"
+   },
+   {
+    "name": "LoGeR",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     1.98,
+     1.06,
+     0.12,
+     0.22,
+     0.6
+    ],
+    "sessions": "12/12"
+   },
+   {
+    "name": "VGGT-SLAM (+LC)",
+    "group": "recon",
+    "ours": false,
+    "values": [
+     1.87,
+     4.78,
+     0.06,
+     0.1,
+     0.32
+    ],
+    "sessions": "8/12"
+   }
+  ]
+ }
+}

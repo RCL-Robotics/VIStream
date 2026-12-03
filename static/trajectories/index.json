@@ -1,0 +1,45 @@
+{
+ "source": "fig13_trajectories_20261124",
+ "sequences": [
+  {
+   "id": "keble04_part0",
+   "dataset": "Oxford Spires",
+   "title": "Keble 04 p0"
+  },
+  {
+   "id": "observatory01",
+   "dataset": "Oxford Spires",
+   "title": "Observatory 01"
+  },
+  {
+   "id": "blenheim05",
+   "dataset": "Oxford Spires",
+   "title": "Blenheim 05"
+  },
+  {
+   "id": "christchurch02_part0",
+   "dataset": "Oxford Spires",
+   "title": "Christ Church 02 p0"
+  },
+  {
+   "id": "parking-eng1",
+   "dataset": "UMA-VI",
+   "title": "parking-eng1"
+  },
+  {
+   "id": "hall1-rev-eng",
+   "dataset": "UMA-VI",
+   "title": "hall1-rev-eng"
+  },
+  {
+   "id": "class-eng",
+   "dataset": "UMA-VI",
+   "title": "class-eng"
+  },
+  {
+   "id": "conference-csc2",
+   "dataset": "UMA-VI",
+   "title": "conference-csc2"
+  }
+ ]
+}
