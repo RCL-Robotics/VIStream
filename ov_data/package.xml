@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="3">
+
+    <!-- Package Information -->
+    <name>ov_data</name>
+    <version>1.0.0</version>
+    <description>
+        Ground-truth trajectories used by the VIStream evaluation scripts.
+    </description>
+    <url type="website">https://rcl-robotics.github.io/VIStream/</url>
+
+    <!-- Code Authors -->
+    <author email="pgeneva@udel.edu">Patrick Geneva</author>
+    <maintainer email="vistream@users.noreply.github.com">VIStream Maintainers</maintainer>
+
+    <!-- Licensing -->
+    <license>GNU General Public License v3.0</license>
+
+    <!-- ROS1: Dependencies needed to compile this package. -->
+    <buildtool_depend condition="$ROS_VERSION == 1">catkin</buildtool_depend>
+
+    <!-- Note the export is required to expose the executables -->
+    <export>
+        <build_type condition="$ROS_VERSION == 1">catkin</build_type>
+    </export>
+
+</package>

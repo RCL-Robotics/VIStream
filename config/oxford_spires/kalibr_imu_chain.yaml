@@ -1,0 +1,12 @@
+%YAML:1.0 # need to specify the file type at the top!
+
+# Oxford Spires Frontier perception unit
+# IMU: Alphasense Core, FPGA hardware-synchronized
+# Noise values from oxford_spires_dataset/calibration/imu.yaml
+
+imu0:
+  accelerometer_noise_density: 0.0011002607647952406  # [ m / s^2 / sqrt(Hz) ]
+  accelerometer_random_walk:    3.390710627779767e-05 # [ m / s^3 / sqrt(Hz) ]
+  gyroscope_noise_density:      0.00022632861789099884 # [ rad / s / sqrt(Hz) ]
+  gyroscope_random_walk:        8.252445860125436e-06  # [ rad / s^2 / sqrt(Hz) ]
+  rostopic: /alphasense_driver_ros/imu

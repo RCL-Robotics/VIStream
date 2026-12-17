@@ -1,0 +1,15 @@
+%YAML:1.0
+
+# KITTI-360 OXTS RT3003 IMU, 100 Hz, published by scripts/kitti360/kitti360_to_bag.py in the
+# FRD pose frame of poses.txt (x forward, y right, z down).
+# White-noise densities: high-frequency content of drives 0003 and 0007 (first-difference
+# std / sqrt(2) / sqrt(100 Hz), vibration included), worst axis rounded up:
+#   accel 2.7e-3..7.5e-3 m/s^2/sqrt(Hz), gyro 0.6e-4..2.6e-4 rad/s/sqrt(Hz).
+# Random walks: OXTS RT3003 datasheet bias stability (the RT3003 outputs bias-compensated rates).
+
+imu0:
+  accelerometer_noise_density: 8.0e-3   # [ m / s^2 / sqrt(Hz) ]
+  accelerometer_random_walk: 1.0e-4     # [ m / s^3 / sqrt(Hz) ]
+  gyroscope_noise_density: 3.0e-4       # [ rad / s / sqrt(Hz) ]
+  gyroscope_random_walk: 1.0e-5         # [ rad / s^2 / sqrt(Hz) ]
+  rostopic: /kitti360/imu0

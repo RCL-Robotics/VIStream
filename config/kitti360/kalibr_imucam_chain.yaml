@@ -1,0 +1,25 @@
+%YAML:1.0
+
+# KITTI-360 perspective camera image_00, rectified (data_rect), 1408x376, 10 Hz.
+# Intrinsics: P_rect_00 of calibration/perspective.txt; rectified, so no distortion.
+# Extrinsic: T_imu_cam = calib_cam_to_pose[image_00] * inv(R_rect_00), re-orthonormalized.
+#   calib_cam_to_pose maps the unrectified camera; data_rect images live in the rectified
+#   frame, 0.45 deg away. Check against cam0_to_world.txt = poses.txt * T_imu_cam on drives
+#   0003 and 0007: 0.06 deg / 0.7 mm with the rectification term, 0.45 deg without it.
+# timeshift_cam_imu (t_imu = t_cam + shift) = +0.035 s, fixed. Supporting estimates:
+#   OXTS gyro vs GT rotation rate at image times: +0.030 (0003), +0.035 (0007);
+#   OXTS gyro vs image yaw rate (ORB + essential matrix, trimmed): +0.050 (0003, shallow minimum);
+#   OpenVINS online estimate (authors' EuRoC file, calib_cam_timeoffset true): +0.041 (0003), +0.028 (0007).
+
+cam0:
+  T_imu_cam:
+    - [0.0377932190, -0.1015789672, 0.9941093431, 1.5752681039]
+    - [0.9992836844, 0.0019034783, -0.0377954336, 0.0043914093]
+    - [0.0019469555, 0.9948256582, 0.1015781432, -0.6500000000]
+    - [0.0, 0.0, 0.0, 1.0]
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [552.554261, 552.554261, 682.049453, 238.769549]
+  resolution: [1408, 376]
+  rostopic: /kitti360/cam0/image_raw
+  timeshift_cam_imu: 0.035

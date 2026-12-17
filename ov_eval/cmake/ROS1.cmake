@@ -1,0 +1,96 @@
+cmake_minimum_required(VERSION 3.3)
+
+# Find ROS build system
+find_package(catkin QUIET COMPONENTS roscpp rospy geometry_msgs nav_msgs sensor_msgs ov_core)
+
+# Describe ROS project
+if (catkin_FOUND AND ENABLE_ROS)
+    add_definitions(-DROS_AVAILABLE=1)
+    catkin_package(
+            CATKIN_DEPENDS roscpp rospy geometry_msgs nav_msgs sensor_msgs ov_core
+            INCLUDE_DIRS src/
+            LIBRARIES ov_eval_lib
+    )
+else ()
+    add_definitions(-DROS_AVAILABLE=0)
+    message(WARNING "BUILDING WITHOUT ROS!")
+    include(GNUInstallDirs)
+    set(CATKIN_PACKAGE_LIB_DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+    set(CATKIN_PACKAGE_BIN_DESTINATION "${CMAKE_INSTALL_BINDIR}")
+    set(CATKIN_GLOBAL_INCLUDE_DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/open_vins/")
+endif ()
+
+# Include our header files
+include_directories(
+        src
+        ${EIGEN3_INCLUDE_DIR}
+        ${Boost_INCLUDE_DIRS}
+        ${catkin_INCLUDE_DIRS}
+)
+
+# Set link libraries used by all binaries
+list(APPEND thirdparty_libraries
+        ${Boost_LIBRARIES}
+        ${catkin_LIBRARIES}
+)
+
+# If we are not building with ROS then we need to manually link to its headers
+# This isn't that elegant of a way, but this at least allows for building without ROS
+# See this stackoverflow answer: https://stackoverflow.com/a/11217008/7718197
+if (NOT catkin_FOUND OR NOT ENABLE_ROS)
+
+    message(STATUS "MANUALLY LINKING TO OV_CORE LIBRARY....")
+    file(GLOB_RECURSE OVCORE_LIBRARY_SOURCES "${CMAKE_SOURCE_DIR}/../ov_core/src/*.cpp")
+    list(FILTER OVCORE_LIBRARY_SOURCES EXCLUDE REGEX ".*/test_[^/]*\\.cpp$")
+    list(APPEND LIBRARY_SOURCES ${OVCORE_LIBRARY_SOURCES})
+    include_directories(${CMAKE_SOURCE_DIR}/../ov_core/src/)
+    install(DIRECTORY ${CMAKE_SOURCE_DIR}/../ov_core/src/
+            DESTINATION ${CATKIN_GLOBAL_INCLUDE_DESTINATION}
+            FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp"
+    )
+
+endif ()
+
+##################################################
+# Make the shared library
+##################################################
+
+list(APPEND LIBRARY_SOURCES
+        src/alignment/AlignTrajectory.cpp
+        src/alignment/AlignUtils.cpp
+        src/calc/ResultTrajectory.cpp
+        src/utils/Loader.cpp
+)
+file(GLOB_RECURSE LIBRARY_HEADERS "src/*.h")
+add_library(ov_eval_lib SHARED ${LIBRARY_SOURCES} ${LIBRARY_HEADERS})
+target_link_libraries(ov_eval_lib ${thirdparty_libraries})
+target_include_directories(ov_eval_lib PUBLIC src/)
+install(TARGETS ov_eval_lib
+        ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+        LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+        RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)
+install(DIRECTORY src/
+        DESTINATION ${CATKIN_GLOBAL_INCLUDE_DESTINATION}
+        FILES_MATCHING PATTERN "*.h" PATTERN "*.hpp"
+)
+
+##################################################
+# Make binary files!
+##################################################
+
+if (catkin_FOUND AND ENABLE_ROS)
+
+    catkin_install_python(PROGRAMS scripts/evaluate_vistream_reconstruction.py scripts/evaluate_vistream_run.py
+                          scripts/export_vistream_pointcloud.py scripts/package_vistream_run.py scripts/vistream_pipeline.py
+                          DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
+
+endif ()
+
+add_executable(error_singlerun src/error_singlerun.cpp)
+target_link_libraries(error_singlerun ov_eval_lib ${thirdparty_libraries})
+install(TARGETS error_singlerun
+        ARCHIVE DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+        LIBRARY DESTINATION ${CATKIN_PACKAGE_LIB_DESTINATION}
+        RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
+)

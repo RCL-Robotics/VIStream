@@ -1,0 +1,458 @@
+<title>View Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: the sampled cloud fills the window in the renderer's own orthographic projection; an orange frame marks exactly what the final render will contain, and one floating panel (left on wide screens, bottom on narrow ones) holds the view, output and display controls plus the settings to send back. */
+:root {
+  --bg: #eef1f2;
+  --panel: #fbfcfc;
+  --panel-edge: #c9d2d7;
+  --fg: #1b2328;
+  --muted: #586770;
+  --accent: #0b6e8a;
+  --accent-fg: #ffffff;
+  --chip: #e4eaed;
+  --field: #ffffff;
+  --frame: #e2560b;
+  --dim: rgba(16, 24, 30, 0.5);
+  --check-a: #ffffff;
+  --check-b: #d8dee1;
+  --stage-white: #ffffff;
+  --stage-dark: #12181c;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1215;
+    --panel: #161d21;
+    --panel-edge: #2c3940;
+    --fg: #e3e9ec;
+    --muted: #92a2ab;
+    --accent: #4cb8d6;
+    --accent-fg: #08181d;
+    --chip: #232e34;
+    --field: #0f1519;
+    --frame: #ff8a3d;
+    --dim: rgba(0, 0, 0, 0.58);
+    --check-a: #3b464c;
+    --check-b: #2c353a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1215;
+  --panel: #161d21;
+  --panel-edge: #2c3940;
+  --fg: #e3e9ec;
+  --muted: #92a2ab;
+  --accent: #4cb8d6;
+  --accent-fg: #08181d;
+  --chip: #232e34;
+  --field: #0f1519;
+  --frame: #ff8a3d;
+  --dim: rgba(0, 0, 0, 0.58);
+  --check-a: #3b464c;
+  --check-b: #2c353a;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font: 13px/1.45 var(--font-body); overflow: hidden; }
+[hidden] { display: none !important; }
+#stage { position: fixed; inset: 0; background: var(--stage-white); touch-action: none; cursor: grab; }
+#stage.drag { cursor: grabbing; }
+#stage.bg-dark { background: var(--stage-dark); }
+#stage.bg-check {
+  background-color: var(--check-a);
+  background-image: linear-gradient(45deg, var(--check-b) 25%, transparent 25%, transparent 75%, var(--check-b) 75%), linear-gradient(45deg, var(--check-b) 25%, transparent 25%, transparent 75%, var(--check-b) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+#frame { position: fixed; box-sizing: border-box; border: 1.5px solid var(--frame); box-shadow: 0 0 0 100vmax var(--dim); pointer-events: none; z-index: 2; }
+#frameLabel { position: absolute; left: 0; top: 0; transform: translateY(-100%); padding: 2px 7px; background: var(--frame); color: #fff; font: 500 11px/1.4 var(--font-mono); white-space: nowrap; }
+#thirds { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, transparent calc(33.333% - 0.5px), var(--frame) calc(33.333% - 0.5px), var(--frame) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px), transparent calc(66.666% - 0.5px), var(--frame) calc(66.666% - 0.5px), var(--frame) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px)), linear-gradient(to bottom, transparent calc(33.333% - 0.5px), var(--frame) calc(33.333% - 0.5px), var(--frame) calc(33.333% + 0.5px), transparent calc(33.333% + 0.5px), transparent calc(66.666% - 0.5px), var(--frame) calc(66.666% - 0.5px), var(--frame) calc(66.666% + 0.5px), transparent calc(66.666% + 0.5px)); opacity: 0.45; }
+#scalebar { position: absolute; left: 3%; bottom: 3%; padding: 5px 8px 4px; background: var(--panel); border: 1px solid var(--panel-edge); color: var(--fg); font: 500 11px/1.2 var(--font-mono); opacity: 0.94; }
+#scalebar i { display: block; height: 4px; border: 1.5px solid var(--fg); border-top: 0; margin-bottom: 3px; }
+#scalebar b { font-weight: 500; }
+
+#panel { position: fixed; z-index: 5; left: 16px; top: 16px; bottom: 16px; width: 316px; max-width: calc(100vw - 32px); overflow: auto; background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22); padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+#panel h1 { margin: 0; font: 600 15px/1.3 var(--font-body); letter-spacing: 0.01em; }
+#panel .sub { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.group > h2 { margin: 0; font: 600 10.5px/1.2 var(--font-body); letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); padding-bottom: 5px; border-bottom: 1px solid var(--panel-edge); }
+.row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 76px; align-items: center; gap: 8px; }
+.row label { color: var(--fg); }
+.row.two { grid-template-columns: 74px minmax(0, 1fr); }
+.pair { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pair span { color: var(--muted); }
+input[type="number"], select, textarea { font: 12px/1.35 var(--font-mono); color: var(--fg); background: var(--field); border: 1px solid var(--panel-edge); border-radius: 4px; padding: 4px 6px; min-width: 0; }
+input[type="number"] { width: 100%; box-sizing: border-box; }
+select { width: 100%; box-sizing: border-box; font-family: var(--font-body); }
+input[type="range"] { width: 100%; min-width: 0; accent-color: var(--accent); margin: 0; }
+.btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+button { font: 500 12px/1.2 var(--font-body); color: var(--fg); background: var(--chip); border: 1px solid var(--panel-edge); border-radius: 4px; padding: 7px 8px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.checks input { accent-color: var(--accent); margin: 0; }
+.hint { margin: 0; color: var(--muted); font-size: 11.5px; }
+.facts { margin: 0; font: 400 11.5px/1.5 var(--font-mono); color: var(--muted); }
+.facts b { color: var(--fg); font-weight: 500; }
+#out { width: 100%; box-sizing: border-box; height: 128px; resize: vertical; white-space: pre; overflow: auto; }
+#status { color: var(--muted); font: 11.5px/1.4 var(--font-mono); }
+#toggle { position: fixed; z-index: 6; right: 16px; top: 16px; padding: 6px 10px; }
+#bad { position: fixed; z-index: 7; inset: 40% 16px auto; text-align: center; color: var(--fg); background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 8px; padding: 14px; }
+@media (max-width: 819px) {
+  #panel { left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; max-height: 46vh; }
+  #toggle { top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div id="stage" class="bg-white">
+  <canvas id="gl"></canvas>
+</div>
+<div id="frame"><span id="frameLabel"></span><div id="thirds" hidden></div><div id="scalebar"><i id="barLine"></i><b id="barText"></b></div></div>
+<button id="toggle" type="button" title="Hide or show the panel (H)">Panel</button>
+
+<aside id="panel">
+  <div>
+    <h1 id="sceneTitle">View Lab</h1>
+    <p class="sub"><span id="sceneSub">Loading the scene.</span> Orange frame = the final render.</p>
+  </div>
+
+  <section class="group">
+    <h2>View</h2>
+    <div class="row"><label for="az">Azimuth (&deg;)</label><input id="azR" type="range" min="-180" max="180" step="0.5" aria-label="Azimuth slider"><input id="az" type="number" step="0.5" min="-360" max="360"></div>
+    <div class="row"><label for="el">Elevation (&deg;)</label><input id="elR" type="range" min="0" max="90" step="0.5" aria-label="Elevation slider"><input id="el" type="number" step="0.5" min="0" max="90"></div>
+    <div class="row"><label for="wm">Width (m)</label><input id="wmR" type="range" min="1.79" max="6.4" step="0.01" aria-label="Zoom slider"><input id="wm" type="number" step="1" min="6" max="600"></div>
+    <div class="btns">
+      <button id="bPick" type="button" class="primary">Current paper pick</button>
+      <button id="bFit" type="button">Fit everything</button>
+      <button id="bTop" type="button">Top-down</button>
+      <button id="bWalls" type="button">Top-down, walls aligned</button>
+    </div>
+    <p class="hint">Drag rotates. Right-drag, middle-drag or Shift-drag pans. Wheel zooms at the cursor. Arrow keys nudge the angles (Shift = 5&deg;). H hides the panel.</p>
+  </section>
+
+  <section class="group">
+    <h2>Output frame</h2>
+    <div class="row two"><label for="ras">Raster</label>
+      <select id="ras">
+        <option value="4800x3600">4800 &times; 3600, 4:3 (current)</option>
+        <option value="3600x4800">3600 &times; 4800, 3:4 portrait</option>
+        <option value="4800x2700">4800 &times; 2700, 16:9</option>
+        <option value="4800x4800">4800 &times; 4800, square</option>
+        <option value="custom">Custom</option>
+      </select></div>
+    <div class="row two"><label for="rw">Size (px)</label>
+      <div class="pair"><input id="rw" type="number" step="100" min="200" max="20000"><span>&times;</span><input id="rh" type="number" step="100" min="200" max="20000"></div></div>
+    <p class="facts" id="facts"></p>
+  </section>
+
+  <section class="group">
+    <h2>Settings to send back</h2>
+    <textarea id="out" readonly spellcheck="false" aria-label="Settings to send back"></textarea>
+    <div class="btns"><button id="bCopy" type="button" class="primary">Copy settings</button><button id="bSel" type="button">Select text</button></div>
+  </section>
+
+  <section class="group">
+    <h2>Display</h2>
+    <div class="row"><label for="ps">Dot (px)</label><input id="psR" type="range" min="1" max="8" step="0.5" aria-label="Dot size slider"><input id="ps" type="number" step="0.5" min="1" max="8"></div>
+    <div class="row"><label for="fr">Points (%)</label><input id="frR" type="range" min="5" max="100" step="5" aria-label="Points shown slider"><input id="fr" type="number" step="5" min="5" max="100"></div>
+    <div class="checks">
+      <label><input id="cCam" type="checkbox" checked>Camera frames</label>
+      <label><input id="cBar" type="checkbox" checked>Scale bar</label>
+      <label><input id="cThird" type="checkbox">Thirds</label>
+    </div>
+    <div class="checks" role="radiogroup" aria-label="Background">
+      <label><input type="radio" name="bg" value="white" checked>White</label>
+      <label><input type="radio" name="bg" value="dark">Dark</label>
+      <label><input type="radio" name="bg" value="check">Transparent</label>
+    </div>
+    <p class="hint">The page shows a 0.6 % sample, so dots are drawn larger than in the render, where each point is one raster pixel.</p>
+  </section>
+
+
+  <div id="status">Loading&hellip;</div>
+</aside>
+<div id="bad" hidden>This browser could not start WebGL, so the cloud cannot be drawn.</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), cv = $('gl'), frame = $('frame'), panel = $('panel');
+  var gl = cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
+  if (!gl) { $('bad').hidden = false; return; }
+
+  // ---- state: orbit around target T; the frame (az, el, centre, width) is the render --------------------------------
+  var S = { az: -30, el: 30, T: [0, 0, 0], width: 180, W: 4800, H: 3600, size: 2, frac: 1, cams: true, bar: true, thirds: false, bg: 'white' };
+  var META = null, chunks = [], camPos = null, camCol = null, camN = 0, L = null, dirty = false, loaded = 0;
+
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  // Same basis as project_points: screen right, screen up, depth (the largest depth is nearest, as in the renderer's splat).
+  function basis(az, el) {
+    var a = az * Math.PI / 180, e = el * Math.PI / 180;
+    var R = [-Math.sin(a), Math.cos(a), 0];
+    var U = [-Math.sin(e) * Math.cos(a), -Math.sin(e) * Math.sin(a), Math.cos(e)];
+    var D = [R[1] * U[2] - R[2] * U[1], R[2] * U[0] - R[0] * U[2], R[0] * U[1] - R[1] * U[0]];
+    return { R: R, U: U, D: D };
+  }
+  function view() {
+    var b = basis(S.az, S.el), cx = dot(S.T, b.R), cy = dot(S.T, b.U), w = S.width, h = w * S.H / S.W;
+    return { b: b, cx: cx, cy: cy, w: w, h: h, limits: [cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2] };
+  }
+  function midpoint() { var lo = META.bounds[0], hi = META.bounds[1]; return [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2]; }
+  // Place the target so that the projected centre is (cx, cy) and the pivot sits at the scene's mid depth.
+  function setCentre(cx, cy) {
+    var b = basis(S.az, S.el), m = midpoint(), d = dot(m, b.D);
+    S.T = [cx * b.R[0] + cy * b.U[0] + d * b.D[0], cx * b.R[1] + cy * b.U[1] + d * b.D[1], cx * b.R[2] + cy * b.U[2] + d * b.D[2]];
+  }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+  // ---- layout: the frame sits in the free part of the window ----------------------------------------------------------
+  function layout() {
+    var vw = innerWidth, vh = innerHeight, m = 16, x0 = m, y0 = m + 22, x1 = vw - m, y1 = vh - m;
+    if (!panel.hidden) {
+      var pr = panel.getBoundingClientRect();
+      if (vw >= 820) x0 = pr.right + m; else y1 = pr.top - m;
+    }
+    var aw = Math.max(80, x1 - x0), ah = Math.max(80, y1 - y0), asp = S.W / S.H, fw = aw, fh = aw / asp;
+    if (fh > ah) { fh = ah; fw = ah * asp; }
+    L = { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, fw: fw, fh: fh, vw: vw, vh: vh };
+  }
+
+  // ---- WebGL -------------------------------------------------------------------------------------------------------
+  var VS = 'attribute vec3 aPos; attribute vec3 aCol; uniform vec3 uR, uU, uD; uniform vec2 uC, uH; uniform float uSize, uDR; varying vec3 vCol;' +
+    'void main(){ float x = dot(aPos, uR), y = dot(aPos, uU), z = dot(aPos, uD);' +
+    'gl_Position = vec4((x - uC.x) / uH.x, (y - uC.y) / uH.y, -z / uDR, 1.0); gl_PointSize = uSize; vCol = aCol; }';
+  var FS = 'precision mediump float; varying vec3 vCol; void main(){ gl_FragColor = vec4(vCol, 1.0); }';
+  function compile(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  var prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  var aPos = gl.getAttribLocation(prog, 'aPos'), aCol = gl.getAttribLocation(prog, 'aCol');
+  var U = {}; ['uR', 'uU', 'uD', 'uC', 'uH', 'uSize', 'uDR'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+  gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aCol);
+
+  function draw() {
+    if (!dirty) return;
+    dirty = false;
+    layout();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), pw = Math.round(L.vw * dpr), ph = Math.round(L.vh * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    gl.viewport(0, 0, pw, ph);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    var V = view(), s = L.fw / S.width;
+    var ccx = V.cx - (L.cx - L.vw / 2) / s, ccy = V.cy + (L.cy - L.vh / 2) / s;
+    gl.useProgram(prog);
+    gl.uniform3fv(U.uR, V.b.R); gl.uniform3fv(U.uU, V.b.U); gl.uniform3fv(U.uD, V.b.D);
+    gl.uniform2f(U.uC, ccx, ccy); gl.uniform2f(U.uH, L.vw / 2 / s, L.vh / 2 / s); gl.uniform1f(U.uDR, 400);
+    gl.uniform1f(U.uSize, S.size * dpr);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS);
+    for (var i = 0; i < chunks.length; i++) {
+      var c = chunks[i];
+      gl.bindBuffer(gl.ARRAY_BUFFER, c.bp); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, c.bc); gl.vertexAttribPointer(aCol, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+      gl.drawArrays(gl.POINTS, 0, Math.floor(c.n * S.frac));
+    }
+    if (S.cams && camN) {
+      gl.disable(gl.DEPTH_TEST);
+      gl.bindBuffer(gl.ARRAY_BUFFER, camPos.b); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, camCol.b); gl.vertexAttribPointer(aCol, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+      gl.drawArrays(gl.LINES, 0, camN * 2);
+    }
+    placeOverlay(V);
+  }
+  function want() { if (!dirty) { dirty = true; requestAnimationFrame(draw); setTimeout(draw, 60); } }
+
+  // ---- overlay and readout -------------------------------------------------------------------------------------------
+  function niceLength(target) {
+    var p = Math.pow(10, Math.floor(Math.log10(target))), best = p, bd = Infinity;
+    [1, 2, 5, 10].forEach(function (k) { var v = k * p, d = Math.abs(Math.log(v / target)); if (d < bd) { bd = d; best = v; } });
+    return best;
+  }
+  function placeOverlay(V) {
+    frame.style.left = (L.cx - L.fw / 2) + 'px'; frame.style.top = (L.cy - L.fh / 2) + 'px';
+    frame.style.width = L.fw + 'px'; frame.style.height = L.fh + 'px';
+    $('frameLabel').textContent = S.W + ' \u00d7 ' + S.H + ' px';
+    $('thirds').hidden = !S.thirds;
+    var sb = $('scalebar'); sb.hidden = !S.bar;
+    if (S.bar) {
+      var len = niceLength(0.15 * S.width), s = L.fw / S.width;
+      $('barLine').style.width = (len * s) + 'px'; $('barText').textContent = len + ' m';
+    }
+  }
+  function f(v, d) { return v.toFixed(d); }
+  function readout() {
+    var V = view(), l = V.limits, perPx = S.width / S.W;
+    $('facts').innerHTML = 'Frame <b>' + f(V.w, 1) + ' \u00d7 ' + f(V.h, 1) + ' m</b><br>One raster pixel = <b>' + f(perPx * 100, 2) + ' cm</b> in the scene';
+    $('out').value = [
+      'scene: ' + (META.scene_line || META.scene),
+      'azimuth_deg: ' + f(S.az, 1),
+      'elevation_deg: ' + f(S.el, 1),
+      'limits: [' + l.map(function (v) { return f(v, 3); }).join(', ') + ']   # projected metres: xmin, xmax, ymin, ymax',
+      'raster_px: [' + S.W + ', ' + S.H + ']',
+      'metres_per_raster_px: ' + f(perPx, 4),
+      'show_cameras: ' + S.cams,
+      'scale_bar: ' + S.bar,
+      'background: ' + (S.bg === 'check' ? 'transparent' : S.bg)
+    ].join('\n');
+  }
+  function put(id, v) { var e = $(id); if (document.activeElement !== e) e.value = v; }
+  function sync() {
+    put('az', f(S.az, 1)); put('azR', clamp(((S.az + 180) % 360 + 360) % 360 - 180, -180, 180));
+    put('el', f(S.el, 1)); put('elR', S.el);
+    put('wm', f(S.width, 1)); put('wmR', Math.log(S.width));
+    put('rw', S.W); put('rh', S.H);
+    var key = S.W + 'x' + S.H, has = false;
+    Array.prototype.forEach.call($('ras').options, function (o) { if (o.value === key) has = true; });
+    $('ras').value = has ? key : 'custom';
+    put('ps', S.size); put('psR', S.size); put('fr', Math.round(S.frac * 100)); put('frR', Math.round(S.frac * 100));
+    readout(); want();
+  }
+
+  // ---- presets -------------------------------------------------------------------------------------------------------
+  function fitAll() {
+    if (!chunks.length) return;
+    var b = basis(S.az, S.el), lo = [Infinity, Infinity], hi = [-Infinity, -Infinity];
+    function take(x, y, z) {
+      var px = x * b.R[0] + y * b.R[1] + z * b.R[2], py = x * b.U[0] + y * b.U[1] + z * b.U[2];
+      if (px < lo[0]) lo[0] = px; if (px > hi[0]) hi[0] = px; if (py < lo[1]) lo[1] = py; if (py > hi[1]) hi[1] = py;
+    }
+    chunks.forEach(function (c) { var p = c.pos; for (var i = 0; i < p.length; i += 3) take(p[i], p[i + 1], p[i + 2]); });
+    if (camN) { var q = camPos.a; for (var j = 0; j < q.length; j += 3) take(q[j], q[j + 1], q[j + 2]); }
+    var sx = (hi[0] - lo[0]) * 1.05, sy = (hi[1] - lo[1]) * 1.05;
+    S.width = Math.max(sx, sy * S.W / S.H);
+    setCentre((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2);
+    sync();
+  }
+  function usePick() {
+    var p = META.pick;
+    if (!p) { fitAll(); return; }
+    S.az = p.azimuth_deg; S.el = p.elevation_deg; S.W = p.raster_px[0]; S.H = p.raster_px[1];
+    var l = p.limits; S.width = l[1] - l[0]; setCentre((l[0] + l[1]) / 2, (l[2] + l[3]) / 2); sync();
+  }
+
+  // ---- input ---------------------------------------------------------------------------------------------------------
+  var ptrs = {}, count = 0, pinch = null;
+  function zoomAt(px, py, factor) {
+    var s = L.fw / S.width, b = basis(S.az, S.el), dX = (px - L.cx) / s, dY = -(py - L.cy) / s;
+    var nw = clamp(S.width * factor, 6, 600), k = 1 - nw / S.width;
+    for (var i = 0; i < 3; i++) S.T[i] += b.R[i] * dX * k + b.U[i] * dY * k;
+    S.width = nw;
+  }
+  function pan(dx, dy) {
+    var s = L.fw / S.width, b = basis(S.az, S.el);
+    for (var i = 0; i < 3; i++) S.T[i] += -b.R[i] * dx / s + b.U[i] * dy / s;
+  }
+  stage.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  stage.addEventListener('pointerdown', function (e) {
+    stage.setPointerCapture(e.pointerId);
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY, pan: e.button === 1 || e.button === 2 || e.shiftKey };
+    count = Object.keys(ptrs).length; stage.classList.add('drag');
+    if (count === 2) { var k = Object.keys(ptrs), a = ptrs[k[0]], b = ptrs[k[1]]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; }
+  });
+  stage.addEventListener('pointermove', function (e) {
+    var p = ptrs[e.pointerId]; if (!p) return;
+    var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (count === 1) {
+      if (p.pan) pan(dx, dy);
+      else { S.az = ((S.az - dx * 0.3 + 540) % 360) - 180; S.el = clamp(S.el + dy * 0.3, 0, 90); }
+    } else if (count === 2 && pinch) {
+      var k = Object.keys(ptrs), a = ptrs[k[0]], b = ptrs[k[1]], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      pan(mx - pinch.mx, my - pinch.my); zoomAt(mx, my, pinch.d / Math.max(d, 1)); pinch = { d: d, mx: mx, my: my };
+    }
+    sync();
+  });
+  function up(e) { delete ptrs[e.pointerId]; count = Object.keys(ptrs).length; pinch = null; if (!count) stage.classList.remove('drag'); }
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  stage.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(e.deltaY * 0.0015)); sync(); }, { passive: false });
+  stage.addEventListener('dblclick', fitAll);
+
+  window.addEventListener('keydown', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    var step = e.shiftKey ? 5 : 1, hit = true;
+    if (e.key === 'h' || e.key === 'H') togglePanel();
+    else if (e.key === 'ArrowLeft') S.az = ((S.az + step + 540) % 360) - 180;
+    else if (e.key === 'ArrowRight') S.az = ((S.az - step + 540) % 360) - 180;
+    else if (e.key === 'ArrowUp') S.el = clamp(S.el - step, 0, 90);
+    else if (e.key === 'ArrowDown') S.el = clamp(S.el + step, 0, 90);
+    else hit = false;
+    if (hit) { e.preventDefault(); sync(); }
+  });
+  function togglePanel() { panel.hidden = !panel.hidden; $('toggle').textContent = panel.hidden ? 'Panel' : 'Hide'; want(); }
+  $('toggle').addEventListener('click', togglePanel);
+  window.addEventListener('resize', want);
+  if (window.ResizeObserver) new ResizeObserver(want).observe(panel);
+
+  function num(id, fn) {
+    $(id).addEventListener('input', function (e) { var v = parseFloat(e.target.value); if (isFinite(v)) { fn(v); sync(); } });
+  }
+  function wrap(v) { return ((v + 540) % 360) - 180; }
+  num('az', function (v) { S.az = wrap(v); }); num('azR', function (v) { S.az = v; });
+  num('el', function (v) { S.el = clamp(v, 0, 90); }); num('elR', function (v) { S.el = v; });
+  num('wm', function (v) { S.width = clamp(v, 6, 600); }); num('wmR', function (v) { S.width = Math.exp(v); });
+  num('ps', function (v) { S.size = clamp(v, 1, 8); }); num('psR', function (v) { S.size = v; });
+  num('fr', function (v) { S.frac = clamp(v, 5, 100) / 100; }); num('frR', function (v) { S.frac = v / 100; });
+  num('rw', function (v) { S.W = clamp(Math.round(v), 200, 20000); }); num('rh', function (v) { S.H = clamp(Math.round(v), 200, 20000); });
+  $('ras').addEventListener('change', function (e) { if (e.target.value === 'custom') return; var p = e.target.value.split('x'); S.W = +p[0]; S.H = +p[1]; sync(); });
+  $('cCam').addEventListener('change', function (e) { S.cams = e.target.checked; sync(); });
+  $('cBar').addEventListener('change', function (e) { S.bar = e.target.checked; sync(); });
+  $('cThird').addEventListener('change', function (e) { S.thirds = e.target.checked; sync(); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="bg"]'), function (r) {
+    r.addEventListener('change', function () { S.bg = r.value; stage.className = 'bg-' + r.value; sync(); });
+  });
+  $('bPick').addEventListener('click', usePick);
+  $('bFit').addEventListener('click', fitAll);
+  $('bTop').addEventListener('click', function () { S.el = 90; fitAll(); });
+  $('bWalls').addEventListener('click', function () { if (META.walls) { S.az = META.walls.azimuth_deg; S.el = 90; fitAll(); } });
+  $('bSel').addEventListener('click', function () { $('out').focus(); $('out').select(); });
+  $('bCopy').addEventListener('click', function () {
+    var t = $('out').value, btn = $('bCopy');
+    function done(ok) { btn.textContent = ok ? 'Copied' : 'Press Ctrl+C'; setTimeout(function () { btn.textContent = 'Copy settings'; }, 1600); }
+    function fallback() { $('out').focus(); $('out').select(); var ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; } done(ok); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, fallback); else fallback();
+  });
+
+  // ---- data ----------------------------------------------------------------------------------------------------------
+  function buf(data) { var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; }
+  function addChunk(txt, n) {
+    var bin = atob(txt), u = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    var q = new Uint16Array(u.buffer, 0, n * 3), pos = new Float32Array(n * 3), col = u.slice(n * 6, n * 9);
+    var lo = META.bounds[0], hi = META.bounds[1], sx = (hi[0] - lo[0]) / 65535, sy = (hi[1] - lo[1]) / 65535, sz = (hi[2] - lo[2]) / 65535;
+    for (i = 0; i < n; i++) { pos[3 * i] = lo[0] + q[3 * i] * sx; pos[3 * i + 1] = lo[1] + q[3 * i + 1] * sy; pos[3 * i + 2] = lo[2] + q[3 * i + 2] * sz; }
+    chunks.push({ n: n, pos: pos, bp: buf(pos), bc: buf(col) });
+  }
+  function status() {
+    var pts = chunks.reduce(function (a, c) { return a + c.n; }, 0);
+    $('status').textContent = (loaded < META.chunks.length ? 'Loading ' + loaded + ' / ' + META.chunks.length + ' \u00b7 ' : '') + (pts / 1e6).toFixed(2) + ' M of ' + (META.kept_points / 1e6).toFixed(0) + ' M points (' + (100 * pts / META.kept_points).toFixed(2) + ' %), ' + camN + ' camera segments';
+  }
+  function next() {
+    if (loaded >= META.chunks.length) { status(); return; }
+    var c = META.chunks[loaded];
+    fetch(c.file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) {
+      addChunk(t, c.points); loaded++; status(); want(); setTimeout(next, 0);
+    }).catch(function (err) { $('status').textContent = 'Could not load ' + c.file + ' (' + err.message + ').'; });
+  }
+  fetch('data/meta.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (m) {
+    META = m; camN = m.camera_segments.length / 6;
+    document.title = (m.title || 'Scene') + ' View Lab'; $('sceneTitle').textContent = (m.title || 'Scene') + ' View Lab';
+    $('sceneSub').textContent = m.subtitle || m.scene;
+    $('bPick').hidden = !m.pick; $('bWalls').hidden = !m.walls;
+    var a = new Float32Array(m.camera_segments), cc = new Uint8Array(m.camera_colors.length * 2);
+    for (var i = 0; i < camN; i++) for (var k = 0; k < 2; k++) for (var j = 0; j < 3; j++) cc[(2 * i + k) * 3 + j] = m.camera_colors[i * 3 + j];
+    camPos = { a: a, b: buf(a) }; camCol = { b: buf(cc) };
+    usePick(); status(); next();
+  }).catch(function (err) { $('status').textContent = 'Could not load the data (' + err.message + ').'; });
+  sync();
+})();
+</script>

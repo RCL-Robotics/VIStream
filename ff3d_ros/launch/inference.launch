@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- HorizonStream streaming inference node. -->
+  <!-- Interpreter: $MODEL_PYTHON, else the legacy $HS_PYTHON, else python3.
+       roslaunch does not support nested $(optenv ...) substitutions, so the
+       fallback chain is a single $(eval ...) expression; unset and empty
+       variables both fall through. -->
+  <arg name="python_executable"
+       default="$(eval optenv('MODEL_PYTHON', '') or optenv('HS_PYTHON', '') or 'python3')" />
+  <arg name="params_file" default="$(find ff3d_ros)/config/horizonstream_params.yaml" />
+
+  <!-- cam0 image topic (sets ~camera_topics). -->
+  <arg name="camera_topic" default="/vistream_estimator/camera_raw/cam0" />
+
+  <!-- Optional cam0 intrinsics in pixels of the image on camera_topic
+       (sets ~camera_intrinsics). Leave fx empty to use the predicted K. -->
+  <arg name="fx" default="" />
+  <arg name="fy" default="$(arg fx)" />
+  <arg name="cx" default="" />
+  <arg name="cy" default="" />
+
+  <!-- Optional overrides; empty keeps the HorizonStream defaults. -->
+  <arg name="checkpoint_path" default="" />
+  <arg name="horizonstream_cfg" default="" />
+
+  <node name="inference_node" pkg="ff3d_ros" type="inference_node.py"
+        output="screen" required="true" clear_params="true"
+        launch-prefix="$(arg python_executable)">
+    <rosparam command="load" file="$(arg params_file)" />
+    <rosparam param="camera_topics" subst_value="true">['$(arg camera_topic)']</rosparam>
+    <rosparam param="camera_intrinsics" subst_value="true" unless="$(eval arg('fx') == '')">
+      [{fx: $(arg fx), fy: $(arg fy), cx: $(arg cx), cy: $(arg cy)}]
+    </rosparam>
+    <param name="checkpoint_path" value="$(arg checkpoint_path)" unless="$(eval arg('checkpoint_path') == '')" />
+    <param name="horizonstream_cfg" value="$(arg horizonstream_cfg)" unless="$(eval arg('horizonstream_cfg') == '')" />
+  </node>
+</launch>

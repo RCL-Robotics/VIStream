@@ -1,0 +1,142 @@
+%YAML:1.0
+
+# VIStream profile for TUM-VI: 512x512 fisheye cam0 and the IMU, with the Kalibr files beside this file.
+# Unlike the other profiles it calibrates online the camera-IMU time offset and the camera intrinsics.
+# Ground truth is never read by the estimator; it is used only by the evaluator.
+
+verbosity: "INFO"
+bag_realtime_factor: 1.0
+
+max_cameras: 1
+
+# Optimizer
+opt_max_iterations: 8
+opt_max_time: 10.0
+opt_marginalize_old_solver_time_ratio: 0.8
+opt_num_threads: 16
+opt_dense_reprojection_weight: 3.0
+opt_dense_reprojection_robust_loss_delta: 1.0
+opt_shared_reprojection_weight: 1.0
+opt_shared_reprojection_robust_loss_delta: 1.0
+
+# Pose-scale filter: random walk of the log pose scale per square-root second between solves
+opt_scale_random_walk_sigma: 0.005
+opt_scale_filter_initial_sigma: 0.5
+opt_scale_filter_measurement_sigma: 0.03
+opt_scale_minimum: 1.0e-4
+
+# Feature-Free factors: one Sim(3) residual transform shared by the window's point-cloud factors
+opt_pointcloud_sim3_rotation_prior_weight: 820.701588 # 2 deg Gaussian prior
+opt_pointcloud_sim3_translation_prior_weight: 100.0 # 0.10 m Gaussian prior
+opt_points_per_keyframe: 20 # Feature-Free points per selected keyframe
+opt_point_conf_thresh: 0.0 # the model node filters its points before publishing
+
+# Keyframe candidates for the optimizer and model requests, both at most 5 Hz
+opt_stream_candidate_frequency: 5.0
+opt_stream_inference_frequency: 5.0
+opt_stream_minimum_continuous_tracks: 20
+opt_stream_parallax_pixels: 10.0
+opt_stream_reference_focal: 460.0
+opt_pc_wait_timeout: 10.0
+
+# Pose Constraint: camera-local displacement between inference frames
+opt_model_relative_translation_weight: 1.0
+opt_model_relative_translation_sigma_model: 0.03 # per-axis displacement sigma, model units
+opt_model_relative_translation_robust_loss_delta: 1.0 # Cauchy, whitened residual units
+opt_model_relative_translation_maximum_interval: 1.0 # seconds between accepted model poses
+opt_model_relative_translation_minimum_displacement_m: 0.05
+opt_pose_depth_scale_window_intervals: 20 # Depth-scale window of the reconstruction, about 4 s at 5 Hz
+opt_pose_depth_scale_minimum_vio_displacement_m: 0.05
+
+# Asynchronous inference: maximum age of a model answer (inclusive)
+opt_pc_async_inference_max_lag_frames: 4
+opt_pc_async_inference_max_lag_seconds: 1.0
+opt_pc_async_reset_timeout: 10.0
+
+# Sliding window
+max_clones: 10
+
+gravity_mag: 9.80766
+
+# Initialization: ten model frames spanning at least two seconds
+init_window_time: 2.0
+init_max_disparity: 10.0
+init_max_features: 50
+init_max_features_in_model_view: true # count the initialization features inside the model view
+
+init_mle_max_iter: 100
+init_mle_max_time: 10.0
+init_mle_max_threads: 1
+init_num_pose: 10
+init_min_deg: 10.0
+
+init_bias_g: [0.0, 0.0, 0.0]
+init_bias_a: [0.0, 0.0, 0.0]
+
+init_ff3d_points_per_frame: 100
+init_ff3d_wait_timeout: 10.0
+init_ff3d_stream_warmup_frames: 10 # frames in the initialization batch
+ff3d_target_size: 518
+
+# Initializer: shared-scale point-cloud constraint with one global scale
+init_ff3d_feature_pc_constraint_weight: 0.5
+
+init_ff3d_max_linear_avg_residual: 0.1
+
+init_ff3d_ransac_seed: 20260825
+init_ff3d_ransac_max_iterations: 200
+init_ff3d_ransac_inlier_threshold: 0.03
+init_ff3d_ransac_min_inlier_ratio: 0.5
+init_ff3d_ransac_min_sample_size: 10
+
+# Model input: 518x518, rectified from cam0 (512x512)
+init_ff3d_fisheye_fov_scale: 0.2
+
+# Outputs
+filepath_est: "output/tum_vi_stream/estimate.txt"
+
+# KLT front end
+num_pts: 200
+fast_threshold: 20
+grid_x: 5
+grid_y: 5
+min_px_dist: 15
+track_frequency: 21.0 # Hz
+num_opencv_threads: 1
+
+viz_font_scale: 2
+viz_font_thickness: 2
+viz_image_scale: 1.5
+
+opt_klt_sigma_px: 1.5
+init_pixel_sigma_px: 1.5
+
+relative_config_imu: "kalibr_imu_chain.yaml"
+relative_config_imucam: "kalibr_imucam_chain.yaml"
+
+# Depth scale states: r = (log z - l_k - log d) / 0.1, one l_k per inference frame
+opt_depth_scale_weight: 100.0 # information of one log-depth residual (sigma 0.1)
+opt_depth_scale_robust_loss_delta: 1.0 # Cauchy on the weighted residual
+opt_depth_scale_smoothness_weight: 1100.0 # adjacent inference frames, sigma 0.03
+opt_depth_scale_min_observations: 3
+opt_depth_scale_min_parallax_deg: 1.0
+opt_depth_scale_max_reprojection_px: 2.0
+opt_depth_scale_depth_min_m: 0.3
+opt_depth_scale_depth_max_m: 100.0
+opt_depth_scale_edge_max_ratio: 1.15 # no depth edge in the 4 x 4 pixels around the landmark
+opt_depth_scale_min_confidence_rank: 0.10 # not in the frame's lowest 10 % confidence
+opt_depth_scale_min_landmarks: 10
+
+# Link between the Depth scales and the pose scale: l_k - log s ~ N(offset, sigma^2)
+opt_depth_scale_link_sigma: 0.02
+opt_depth_scale_link_offset: 0.0
+
+# Online calibration of the camera-IMU time offset and the camera intrinsics
+opt_time_offset_online_enabled: true
+opt_time_offset_prior_sigma: 0.02 # seconds; Kalibr time shift 0
+opt_time_offset_max_abs: 0.03 # seconds
+opt_camera_intrinsics_online_enabled: true
+opt_camera_intrinsics_prior_sigma_focal: 5.0 # pixels
+opt_camera_intrinsics_prior_sigma_center: 5.0 # pixels
+opt_camera_intrinsics_prior_sigma_distortion: 0.01
+opt_camera_extrinsics_online_enabled: false

@@ -1,0 +1,61 @@
+# One sequence for vistream_display.py (vistream_pipeline.py display).
+# Relative paths resolve against this file's directory.
+#   vistream_display.py check  sequence.yaml     what is missing
+#   vistream_display.py cloud  sequence.yaml     the display cloud (resumable)
+#   vistream_display.py page   sequence.yaml     browser data; then: serve
+#   vistream_display.py render sequence.yaml --view settings.txt --crop
+name: keble02                 # stem of file names and titles
+title: Keble 02               # shown in titles and on the page
+work_dir: display/keble02     # every output goes here
+
+inputs:
+  run: runs/keble02/run.vistream.h5                      # canonical VIStream run file
+  poses: runs/poses/keble02/poses.npz                    # pose sidecar of that run (extract_vistream_run_poses.py)
+  pose_provenance: runs/poses/keble02/provenance.json
+  calibration: runs/keble02/kalibr_imucam_chain.yaml
+  estimator_config: runs/keble02/estimator_config.yaml
+  images_zip: raw/images.zip                             # the dataset's official camera images
+  images_zip_sha256: null                                # optional: checked against the archive when set
+  capture_bag: null                                      # optional: the run's capture bag with the estimator's Depth
+                                                         # scale records; null: capture.bag beside the run file
+
+# External assets from the public HorizonStream repository (github.com/3DAgentWorld/HorizonStream, tested at commit
+# 9602f53) and its Hugging Face page (NicolasCC/HorizonStream). Point the two source files into one clone.
+# A stage whose asset is null is skipped, and the skip is named in titles (a reduced chain).
+assets:
+  sky_model: null             # checkpoints/skyseg.onnx from Hugging Face: enables the sky mask
+  sky_helper: null            # <clone>/horizonstream/utils/sky_mask.py: enables the sky mask together with sky_model
+  radius_source: null         # <clone>/horizonstream/io/save_points.py: only recorded as provenance by the radius filter
+  # Place recognition for chain.offline.appearance (SALAD on DINOv2 ViT-B/14, vistream_place_recognition.py); both or none.
+  salad_backbone: null        # dinov2_vitb14_pretrain.pth
+  salad_weights: null         # dino_salad.ckpt
+
+# Overrides of the default chain of filters; omit a key to keep its default.
+chain:
+  scale: auto                 # auto: the estimator's per-frame Depth scale when the run's capture bag has its
+                              # records, else runtime
+  submap_scale: auto          # auto: on with the runtime scale, off with a per-frame scale
+  confidence: {percentile: 10}
+  range: {minimum_spacing_m: 1.5, spacing_multiplier: 20, maximum_distance_m: 50}   # 20 x 1.5 m = the 30 m cap
+  radius: {enabled: true, radius_model: 0.1, min_points: 8}   # HorizonStream keeps 16
+  offline:                    # offline refinement of the map (vistream_offline.py); vistream.sh turns it on
+    enabled: false            # loop closure, one scale correction per Depth frame, multi-view fusion. Needs OpenCV
+                              # with SIFT, GTSAM 4.3 and PyTorch (execution.python_overrides.offline)
+    appearance: false         # also find revisits by place recognition (SALAD, assets.salad_*), for sequences whose
+                              # drift exceeds the 5 m pose gate; vistream.sh --offline-appearance sets it
+    scale: true               # false: no per-frame scale correction
+    fusion: true              # false: no multi-view fusion
+    parameters: {}            # the tool's defaults by name, for example {fusion_passes: 2}
+
+execution:
+  python: null                # interpreter for every stage; null = the one running this script
+  python_overrides: {}        # per stage name or render, for example {offline: /path/to/env/bin/python}
+  gpu: null                   # CUDA_VISIBLE_DEVICES for the sky model and the offline refinement
+  nice: 15
+  min_available_gib: 8        # a stage is stopped when available memory falls below this
+
+# Optional page presets; the renderer needs no presets.
+page:
+  sample_points: 3000000
+  pick: null                  # {azimuth_deg: -30, elevation_deg: 30, limits: [xmin, xmax, ymin, ymax], raster_px: [4800, 3600]}
+  walls: null                 # {azimuth_deg: 18.4} for a wall-aligned top-down button

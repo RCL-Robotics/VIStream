@@ -1,0 +1,21 @@
+%YAML:1.0  # need to specify the file type at the top!
+
+# Oxford Spires Frontier perception unit
+# cam0: forward Alphasense Core fisheye, 1440x1080 @ 20Hz
+# Calibration converted from oxford_spires_dataset/calibration/{cam0.yaml,cam-lidar-imu.yaml}
+# (C_q_CI Hamilton xyzw → R_cam_imu, C_r_CI → t)
+
+cam0:
+  # The estimator reads T_imu_cam (P_imu = M * P_cam). These values are the
+  # inverse of the dataset's T_cam_imu calibration.
+  T_imu_cam:
+    - [-0.999962580373082499, -0.005310930069498351, 0.006828753576021341, -0.000356160287779783]
+    - [-0.006850187891528374, 0.004028223061082134, -0.999968423673877949, -0.069011760701310862]
+    - [0.005283254627205090, -0.999977783473596227, -0.004064453195332161, 0.004839745946819875]
+    - [0.0, 0.0, 0.0, 1.0]
+  distortion_coeffs: [-0.04114225009462773, -0.002421765984053725, 0.003400355152679783, -0.0018518822347983275]
+  distortion_model: equidistant
+  intrinsics: [698.1692094914263, 698.5147584873237, 712.7646767255006, 560.5751284820508]
+  resolution: [1440, 1080]
+  rostopic: /alphasense_driver_ros/cam0/debayered/image/compressed
+  timeshift_cam_imu: 0.0

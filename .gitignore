@@ -1,0 +1,20 @@
+# Build trees
+build/
+cmake-build-*/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Run outputs
+/output/
+
+# Machine-specific settings of vistream.sh
+/vistream.env

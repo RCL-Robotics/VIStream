@@ -1,0 +1,11 @@
+%YAML:1.0 # need to specify the file type at the top!
+
+# ScaRF: IMU of the Insta360 ONE RS 1-Inch, 1 kHz.
+# Noise values from the ScaRF-SLAM dataset (config/kalibr_imu_chain.yaml).
+
+imu0:
+  accelerometer_noise_density: 0.0005619744336087213  # [ m / s^2 / sqrt(Hz) ]   ( accel "white noise" )
+  accelerometer_random_walk:   0.00013987339606410704 # [ m / s^3 / sqrt(Hz) ].  ( accel bias diffusion )
+  gyroscope_noise_density:     7.495229511447645e-05  # [ rad / s / sqrt(Hz) ]   ( gyro "white noise" )
+  gyroscope_random_walk:       3.438086057268726e-05  # [ rad / s^2 / sqrt(Hz) ] ( gyro bias diffusion )
+  rostopic: /insta/imu/data_raw

@@ -1,0 +1,4 @@
+# Pose protocol of extract_vistream_run_poses.py for the display flow: the model pose topic the runners record and
+# the tolerance for matching a Depth frame to its model pose by timestamp.
+camera_timestamp_tolerance_s: 0.00001
+model_pose_topic: /ff3d/poses

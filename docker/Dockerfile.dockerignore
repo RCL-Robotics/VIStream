@@ -1,0 +1,13 @@
+# Build context of docker/Dockerfile (BuildKit reads <Dockerfile>.dockerignore beside the Dockerfile).
+.git
+.github
+.idea
+.vscode
+**/__pycache__
+**/*.py[cod]
+**/*.swp
+/output
+/build
+/devel
+/logs
+/vistream.env

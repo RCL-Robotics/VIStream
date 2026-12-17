@@ -1,0 +1,77 @@
+{
+ "description": "Ground truth of the paper's Oxford Spires reconstruction tables, per site: the files used and T_cloud_trajectory, the 4x4 transform from the frame of the sessions' ground-truth trajectories (processed/trajectory/gt-tum.txt) to the frame of the ground-truth cloud (p_cloud = R p_trajectory + t).",
+ "sites": {
+  "keble-college": {
+   "sessions": [
+    "2024-03-12-keble-college-02",
+    "2024-03-12-keble-college-03",
+    "2024-03-12-keble-college-04",
+    "2024-03-12-keble-college-05"
+   ],
+   "ground_truth": "Oxford Spires release, reconstruction_benchmark/2024-03-12-keble-college-04/gt_cloud_merged.pcd (1 cm voxels) and gt_cloud.bt",
+   "T_cloud_trajectory": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "transform_origin": "identity: the trajectory and the cloud share a frame"
+  },
+  "observatory-quarter": {
+   "sessions": [
+    "2024-03-13-observatory-quarter-01",
+    "2024-03-13-observatory-quarter-02"
+   ],
+   "ground_truth": "Oxford Spires release, reconstruction_benchmark/2024-03-13-observatory-quarter-01/gt_cloud_merged.pcd (1 cm voxels) and gt_cloud.bt",
+   "T_cloud_trajectory": [
+    [0.9999998529464686, -0.0004819040102223362, -0.00024874799586263786, 0.02835455035999101],
+    [0.0004822566153448239, 0.9999988763495399, 0.0014194112213377654, -0.15604812120458036],
+    [0.0002480636963971206, -0.0014195309729748919, 0.9999989616975706, 0.15555945918492206],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "transform_origin": "ICP of the Observatory Quarter ground_truth_map cloud to the benchmark cloud"
+  },
+  "blenheim-palace": {
+   "sessions": [
+    "2024-03-14-blenheim-palace-01",
+    "2024-03-14-blenheim-palace-02",
+    "2024-03-14-blenheim-palace-05"
+   ],
+   "ground_truth": "Oxford Spires release, reconstruction_benchmark/2024-03-14-blenheim-palace-05/gt_cloud_merged.pcd (5 cm voxels) and gt_cloud.bt",
+   "T_cloud_trajectory": [
+    [-0.6956661455345698, 0.7183651757935869, 0.00029692444140346386, -112.255],
+    [-0.7183652371496789, -0.695666088090988, -0.0002827279038105864, -48.9371],
+    [3.458384287105277e-06, -0.0004099844278433145, 0.9999999159504009, -3.03136],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "transform_origin": "viewpoint pose of the Blenheim Palace ground_truth_map cloud in the benchmark cloud"
+  },
+  "christ-church": {
+   "sessions": [
+    "2024-03-18-christ-church-02",
+    "2024-03-18-christ-church-03"
+   ],
+   "ground_truth": "Oxford Spires release, reconstruction_benchmark/2024-03-18-christ-church-02/gt_cloud_merged.pcd (5 cm voxels) and gt_cloud.bt",
+   "T_cloud_trajectory": [
+    [0.9999999991156583, 2.5575417191385707e-06, 4.1977860497563796e-05, 16.49084868691961],
+    [-2.5359099290571028e-06, 0.9999998672265245, -0.0005153062231789402, -15.084303698370475],
+    [-4.197917284118066e-05, 0.0005153061162711609, 0.9999998663486688, -0.006799880373432144],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "transform_origin": "ICP of the Christ Church ground_truth_map cloud to the benchmark cloud over the area of scans 001-028"
+  },
+  "bodleian-library": {
+   "sessions": [
+    "2024-05-20-bodleian-library-02"
+   ],
+   "ground_truth": "not in the release: built from ground_truth_map/bodleian-library/individual_cloud_e57.zip with scripts/oxford/build_bodleian_ground_truth.py (1 cm voxels, OctoMap 0.1 m)",
+   "T_cloud_trajectory": [
+    [1.0, 0.0, 0.0, 0.0],
+    [0.0, 1.0, 0.0, 0.0],
+    [0.0, 0.0, 1.0, 0.0],
+    [0.0, 0.0, 0.0, 1.0]
+   ],
+   "transform_origin": "identity: the trajectory and the cloud share a frame"
+  }
+ }
+}
