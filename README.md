@@ -18,9 +18,6 @@
 [![Project page](https://img.shields.io/badge/Project-page-blue)](https://rcl-robotics.github.io/VIStream/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-**[Paper (arXiv:2612.04142)](https://arxiv.org/abs/2612.04142)** ·
-**[Project Page](https://rcl-robotics.github.io/VIStream/)**
-
 </div>
 
 ## Overview
